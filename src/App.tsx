@@ -42,18 +42,18 @@ export default function App() {
       <Nav visible={ready} />
       <main>
         <div id="top" />
-        <Story />
         <Hero />
+        <Story />
         <Process />
         <Services />
         <Wash />
         <LookCloser />
-        <Visit />
         <Ppf />
         <Packages />
         <Reviews />
         <BeforeAfter />
         <Finale />
+        <Visit />
       </main>
       <Footer />
       <a

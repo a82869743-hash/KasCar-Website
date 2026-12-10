@@ -3,6 +3,7 @@ import { gsap, getLenis, scrollToId } from "../lib/smooth";
 import { site, waLink } from "../config/site";
 
 const LINKS = [
+  ["hero", "Home"],
   ["story", "The Detail"],
   ["process", "Process"],
   ["services", "Services"],
@@ -10,8 +11,8 @@ const LINKS = [
   ["ppf", "Colour PPF"],
   ["packages", "Packages"],
   ["reviews", "Reviews"],
-  ["visit", "Visit Us"],
   ["book", "Book Now"],
+  ["visit", "Visit Us"],
 ] as const;
 
 export default function Nav({ visible }: { visible: boolean }) {

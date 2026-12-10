@@ -32,12 +32,12 @@ function ColourPicker() {
     setActive(i);
     setCurtain(COLOURS[i].hex);
     const tl = gsap.timeline({ onComplete: () => void (busy.current = false) });
-    tl.fromTo(curtainEl.current, { yPercent: -120 }, { yPercent: 0, duration: 0.75, ease: "power3.in" })
+    tl.fromTo(curtainEl.current, { yPercent: -120 }, { yPercent: 0, duration: 0.5, ease: "power2.in" })
       .call(() => {
         shown.current = i;
         setVisible(i);
       })
-      .to(curtainEl.current, { yPercent: 120, duration: 0.9, ease: "power3.out", delay: 0.05 });
+      .to(curtainEl.current, { yPercent: 120, duration: 0.6, ease: "power2.out" });
   };
 
   useEffect(() => {
@@ -48,7 +48,7 @@ function ColourPicker() {
     io.observe(root.current!);
     const t = window.setInterval(() => {
       if (inView && auto.current) pick((shown.current + 1) % COLOURS.length);
-    }, 3400);
+    }, 4800);
     return () => {
       io.disconnect();
       clearInterval(t);
@@ -83,14 +83,12 @@ function ColourPicker() {
         </svg>
       </div>
 
-      <div className="absolute inset-x-0 bottom-0 flex flex-col gap-8 px-[5vw] pb-[7vh] md:flex-row md:items-end md:justify-between">
+      <div className="absolute inset-x-0 bottom-0 z-10 flex flex-col gap-8 px-[5vw] pb-[7vh] [text-shadow:0_2px_30px_rgba(0,0,0,.6)] md:flex-row md:items-end md:justify-between">
         <div>
           <h3 className="font-display text-[14vw] uppercase leading-[0.85] md:text-[7vw]">
             Eight colours.
             <br />
-            <span style={{ color: c.hex === "#1c1c1e" ? "#9a9aa3" : c.hex }} className="transition-colors duration-500">
-              Pick one.
-            </span>
+            <span className="text-flame">Pick one.</span>
           </h3>
         </div>
         <div className="md:text-right">

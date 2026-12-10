@@ -1,13 +1,14 @@
 import type { MouseEvent } from "react";
 import { Kicker, Title } from "./ui";
 
+// Swap any img for a dedicated photo later (e.g. /img/S4-interior.webp).
 const SERVICES = [
-  { title: "Ceramic Coating", text: "A hard, hydrophobic glass layer — water beads, dirt slides off and the wet-look gloss lasts for years.", price: "14,999", tag: "Most booked" },
-  { title: "Colour PPF", text: "Self-healing urethane film in eight colours. Change the look and armour the paint in one go.", price: "49,999", tag: "New" },
-  { title: "Paint Correction", text: "Machine polishing that removes swirls, oxidation and light scratches to reveal a true mirror finish.", price: "7,999" },
-  { title: "Interior Detailing", text: "Steam, extraction, leather conditioning and odour removal — a cabin that feels factory fresh.", price: "3,499" },
-  { title: "Graphene Coating", text: "Next-gen coating with better heat dispersion and fewer water spots. Built for daily drivers.", price: "19,999" },
-  { title: "Wheels, Glass & Trim", text: "Wheel coating, glass repellent, headlight restoration and trim revival — the finishing touches.", price: "1,999" },
+  { title: "Ceramic Coating", img: "/img/B4-macro.webp", text: "A hard, hydrophobic glass layer — water beads, dirt slides off and the wet-look gloss lasts for years.", price: "14,999", tag: "Most booked" },
+  { title: "Colour PPF", img: "/img/B5-ppf-hand.webp", text: "Self-healing urethane film in eight colours. Change the look and armour the paint in one go.", price: "49,999", tag: "New" },
+  { title: "Paint Correction", img: "/img/C3-polish.webp", text: "Machine polishing that removes swirls, oxidation and light scratches to reveal a true mirror finish.", price: "7,999" },
+  { title: "Interior Detailing", img: "/img/B6-golden-hour.webp", text: "Steam, extraction, leather conditioning and odour removal — a cabin that feels factory fresh.", price: "3,499" },
+  { title: "Graphene Coating", img: "/img/C4-coat.webp", text: "Next-gen coating with better heat dispersion and fewer water spots. Built for daily drivers.", price: "19,999" },
+  { title: "Wheels, Glass & Trim", img: "/img/A2-wheel.webp", text: "Wheel coating, glass repellent, headlight restoration and trim revival — the finishing touches.", price: "1,999" },
 ];
 
 const spot = (e: MouseEvent<HTMLElement>) => {
@@ -34,21 +35,27 @@ export default function Services() {
             key={s.title}
             data-reveal
             onMouseMove={spot}
-            className="group relative flex min-h-80 flex-col overflow-hidden rounded-3xl border border-line bg-coal/80 p-8 backdrop-blur transition-colors duration-500 hover:border-flame/60"
+            className="group relative flex flex-col overflow-hidden rounded-3xl border border-line bg-coal transition-colors duration-500 hover:border-flame/60"
           >
+            <div className="relative aspect-[4/3] overflow-hidden">
+              <img src={s.img} alt={s.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-110" />
+              <div className="absolute inset-0 bg-gradient-to-t from-coal via-coal/20 to-transparent" />
+              <div className="absolute inset-x-0 top-0 flex items-start justify-between p-6">
+                <span className="rounded-full bg-black/60 px-3 py-1 font-mono text-xs text-flame backdrop-blur">0{i + 1}</span>
+                {s.tag && <span className="rounded-full bg-flame px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-black">{s.tag}</span>}
+              </div>
+              <h3 className="absolute bottom-4 left-7 right-7 font-display text-4xl uppercase leading-none">{s.title}</h3>
+            </div>
             <div
               className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-              style={{ background: "radial-gradient(420px circle at var(--mx) var(--my), rgba(255,122,0,.16), transparent 45%)" }}
+              style={{ background: "radial-gradient(420px circle at var(--mx) var(--my), rgba(255,122,0,.14), transparent 45%)" }}
             />
-            <div className="relative flex items-start justify-between">
-              <span className="font-mono text-xs text-flame">0{i + 1}</span>
-              {s.tag && <span className="rounded-full bg-flame/15 px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-flame">{s.tag}</span>}
-            </div>
-            <h3 className="relative mt-10 font-display text-4xl uppercase">{s.title}</h3>
-            <p className="relative mt-3 flex-1 text-sm text-white/65">{s.text}</p>
-            <div className="relative mt-8 flex items-end justify-between border-t border-line pt-5">
-              <span className="font-mono text-[10px] uppercase tracking-widest text-mute">Starting at</span>
-              <span className="font-display text-3xl">₹{s.price}</span>
+            <div className="relative flex flex-1 flex-col px-7 pb-7 pt-3">
+              <p className="flex-1 text-sm text-white/65">{s.text}</p>
+              <div className="mt-6 flex items-end justify-between border-t border-line pt-5">
+                <span className="font-mono text-[10px] uppercase tracking-widest text-mute">Starting at</span>
+                <span className="font-display text-3xl">₹{s.price}</span>
+              </div>
             </div>
           </article>
         ))}
