@@ -129,13 +129,45 @@ export default function Ppf() {
 
   return (
     <div id="ppf">
-      <section className="bg-black px-[5vw] pb-16 pt-32">
-        <Kicker>Colour PPF & wraps</Kicker>
-        <Title className="mt-3 text-[14vw] md:text-[8vw]" lines={["Hate the colour?", <span className="text-flame">Change it.</span>]} />
-        <p data-reveal className="mt-6 max-w-lg text-white/65">
-          Colour paint-protection film changes your car's look and shields the factory paint underneath from chips,
-          scratches and UV. Peel it off any day — the original paint is perfect underneath.
-        </p>
+      <section className="relative overflow-hidden bg-black px-[5vw] pb-24 pt-32">
+        <div className="pointer-events-none absolute -right-[10%] top-1/3 h-[60%] w-[60%] rounded-full bg-flame/10 blur-[140px]" />
+        <div className="relative grid items-center gap-14 lg:grid-cols-[1.05fr_1fr]">
+          <div>
+            <Kicker>Colour PPF & wraps</Kicker>
+            <Title className="mt-3 text-[14vw] md:text-[8vw] lg:text-[6.2vw]" lines={["Hate the colour?", <span className="text-flame">Change it.</span>]} />
+            <p data-reveal className="mt-6 max-w-md text-white/65">
+              Colour PPF changes the look and protects the factory paint underneath. Peel it off any day — the original is perfect.
+            </p>
+            <div data-reveal className="mt-8 flex flex-wrap gap-2">
+              {["Self-healing", "Reversible", "10-year film"].map((t) => (
+                <span key={t} className="rounded-full border border-line px-4 py-2 font-mono text-[11px] uppercase tracking-[0.2em] text-white/70">
+                  {t}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          {/* colour teaser: four of the eight finishes */}
+          <div className="grid grid-cols-2 gap-3 md:gap-4">
+            {COLOURS.filter((c) => ["satin-black", "orange", "blue", "lime"].includes(c.id)).map((c, i) => (
+              <div key={c.id} className={i % 2 ? "translate-y-8" : ""}>
+              <figure data-reveal className="group relative aspect-[4/3] overflow-hidden rounded-2xl border border-line">
+                <img
+                  src={`/img/B3-${c.id}.webp`}
+                  alt={`Hypercar wrapped in ${c.name}`}
+                  loading="lazy"
+                  className="absolute inset-0 h-full w-full scale-[1.35] object-cover transition-transform duration-700 group-hover:scale-[1.45]"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+                <figcaption className="absolute bottom-3 left-3 flex items-center gap-2 rounded-full bg-black/60 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-white/85 backdrop-blur">
+                  <span className="h-2 w-2 rounded-full" style={{ background: c.hex }} />
+                  {c.name}
+                </figcaption>
+              </figure>
+              </div>
+            ))}
+          </div>
+        </div>
       </section>
 
       <ScrollSequence
@@ -148,7 +180,12 @@ export default function Ppf() {
           el.style.opacity = String(o);
           el.style.pointerEvents = o > 0.6 ? "auto" : "none";
         }}
-        overlay={<div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/50" />}
+        overlay={
+          <>
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/50" />
+            <div className="pointer-events-none absolute inset-x-0 top-0 h-[28vh] bg-gradient-to-b from-black to-transparent" />
+          </>
+        }
         captions={[
           {
             from: 0,
