@@ -54,6 +54,7 @@ export default function Finale() {
     <>
       <ScrollSequence
         name="V5-door-exit"
+        startFrame={14}
         length={3.5}
         overlay={<div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/40" />}
         captions={[

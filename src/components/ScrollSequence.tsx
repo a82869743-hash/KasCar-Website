@@ -23,13 +23,15 @@ type Props = {
   onProgress?: (p: number) => void;
   /** Extra layers inside the pinned stage (rendered on top). */
   children?: ReactNode;
+  /** Skip the first N frames (e.g. a still intro in the video). */
+  startFrame?: number;
 };
 
 /**
  * A pinned full-screen canvas that plays a video's frames as you scroll.
  * Frames load lazily when the section is within ~2 screens.
  */
-export default function ScrollSequence({ id, name, length = 4, captions = [], overlay, hud = true, onProgress, children }: Props) {
+export default function ScrollSequence({ id, name, length = 4, captions = [], overlay, hud = true, onProgress, children, startFrame = 0 }: Props) {
   const section = useRef<HTMLElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const capRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -45,10 +47,14 @@ export default function ScrollSequence({ id, name, length = 4, captions = [], ov
 
     const draw = () => {
       raf = 0;
-      // nearest loaded frame at or before the target
-      let f = state.current.frame;
-      let img = cached(frameUrl(name, f));
-      while (!img && f > 0) img = cached(frameUrl(name, --f));
+      // nearest loaded frame on either side of the target
+      const t = state.current.frame;
+      let f = t;
+      let img = cached(frameUrl(name, t));
+      for (let d = 1; !img && d < count; d++) {
+        if (t - d >= 0 && (img = cached(frameUrl(name, t - d)))) f = t - d;
+        else if (t + d < count && (img = cached(frameUrl(name, t + d)))) f = t + d;
+      }
       if (!img || !img.naturalWidth) return;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const w = cvs.clientWidth, h = cvs.clientHeight;
@@ -73,21 +79,26 @@ export default function ScrollSequence({ id, name, length = 4, captions = [], ov
     };
 
     // first frame right away, the rest when we get close
-    loadImage(frameUrl(name, 0)).then(request);
+    loadImage(frameUrl(name, startFrame)).then(request);
     let started = false;
     const io = new IntersectionObserver(
       ([e]) => {
         if (!e.isIntersecting || started) return;
         started = true;
-        for (let i = 1; i < count; i++) loadImage(frameUrl(name, i)).then(() => i === state.current.frame && request());
+        // coarse to fine: every 8th frame first so scrubbing works right away, then fill the gaps
+        const order: number[] = [];
+        const seen = new Set([startFrame]);
+        for (const step of [8, 4, 2, 1])
+          for (let i = startFrame; i < count; i += step) if (!seen.has(i)) (seen.add(i), order.push(i));
+        order.forEach((i) => loadImage(frameUrl(name, i)).then(() => (state.current.drawn = -1, request())));
       },
-      { rootMargin: "200% 0px" },
+      { rootMargin: "500% 0px" },
     );
     io.observe(section.current!);
 
     const fade = 0.035;
     const apply = (p: number) => {
-        state.current.frame = Math.min(count - 1, Math.round(p * (count - 1)));
+        state.current.frame = Math.min(count - 1, startFrame + Math.round(p * (count - 1 - startFrame)));
         request();
         captions.forEach((c, i) => {
           const el = capRefs.current[i];
