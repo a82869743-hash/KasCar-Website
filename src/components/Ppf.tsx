@@ -19,19 +19,31 @@ function ColourPicker() {
   const [active, setActive] = useState(0);
   const [curtain, setCurtain] = useState(COLOURS[0].hex);
   const shown = useRef(0);
-  const auto = useRef(true);
   const busy = useRef(false);
+  const queued = useRef<number | null>(null);
   const root = useRef<HTMLDivElement>(null);
   const curtainEl = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(0);
 
-  const pick = (i: number, manual = false) => {
-    if (manual) auto.current = false;
-    if (busy.current || i === shown.current) return;
+  // Only changes when a swatch is clicked. A click during a sweep is queued, not lost.
+  const pick = (i: number) => {
+    if (busy.current) {
+      queued.current = i;
+      setActive(i);
+      return;
+    }
+    if (i === shown.current) return;
     busy.current = true;
     setActive(i);
     setCurtain(COLOURS[i].hex);
-    const tl = gsap.timeline({ onComplete: () => void (busy.current = false) });
+    const tl = gsap.timeline({
+      onComplete: () => {
+        busy.current = false;
+        const next = queued.current;
+        queued.current = null;
+        if (next !== null && next !== shown.current) pick(next);
+      },
+    });
     tl.fromTo(curtainEl.current, { yPercent: -120 }, { yPercent: 0, duration: 0.5, ease: "power2.in" })
       .call(() => {
         shown.current = i;
@@ -41,19 +53,8 @@ function ColourPicker() {
   };
 
   useEffect(() => {
-    // preload all colours, then auto-cycle while on screen
+    // preload all colours so a click swaps instantly behind the curtain
     COLOURS.forEach((c) => (new Image().src = `/img/B3-${c.id}.webp`));
-    let inView = false;
-    const io = new IntersectionObserver(([e]) => (inView = e.isIntersecting), { threshold: 0.5 });
-    io.observe(root.current!);
-    const t = window.setInterval(() => {
-      if (inView && auto.current) pick((shown.current + 1) % COLOURS.length);
-    }, 4800);
-    return () => {
-      io.disconnect();
-      clearInterval(t);
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const c = COLOURS[active];
@@ -99,7 +100,7 @@ function ColourPicker() {
             {COLOURS.map((col, i) => (
               <button
                 key={col.id}
-                onClick={() => pick(i, true)}
+                onClick={() => pick(i)}
                 aria-label={col.name}
                 className={`h-10 w-10 rounded-full border-2 transition-transform hover:scale-110 ${i === active ? "scale-110 border-white" : "border-white/20"}`}
                 style={{ background: `radial-gradient(circle at 30% 30%, color-mix(in srgb, ${col.hex} 55%, white), ${col.hex} 60%)` }}
