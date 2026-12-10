@@ -92,7 +92,7 @@ export default function Footer() {
         </p>
         <div className="absolute inset-x-0 bottom-[8%] flex justify-center">
         <div className="ft-car relative w-[88vw] md:w-[64vw]">
-          <img src="/img/car-cutout-white.webp" alt="" className="relative block w-full" loading="lazy" draggable={false} />
+          <img src="/img/car-cutout.webp" alt="" className="relative block w-full" loading="lazy" draggable={false} />
           {[
             { x: 19.77, y: 68.95 },
             { x: 78.5, y: 69.2 },

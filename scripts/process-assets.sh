@@ -32,5 +32,4 @@ ffmpeg -v error -y -ss 0.2 -i $OUT/video/V3-water-drop.mp4 -frames:v 1 -quality 
 
 # 3) Loader car + wheel with transparent background
 python3 scripts/cutout.py
-python3 scripts/whiten-car.py
 echo done
