@@ -133,11 +133,6 @@ export default function Ppf() {
 
   return (
     <div id="ppf">
-      <section className="bg-black px-[5vw] pb-6 pt-28">
-        <Kicker>Paint protection film</Kicker>
-        <Title className="mt-3 text-[13vw] md:text-[6vw]" lines={[<>Coloured <span className="text-flame">PPF</span></>]} />
-        <p data-reveal className="mt-4 max-w-md text-white/60">A new colour that also protects your paint — and peels off clean whenever you want.</p>
-      </section>
 
       <ScrollSequence
         name="V4-ppf-wrap"
@@ -160,7 +155,15 @@ export default function Ppf() {
             from: 0,
             to: 0.4,
             className: "left-[6%] top-[18%]",
-            content: <p className="font-display text-[15vw] uppercase leading-[0.85] md:text-[8vw]">Black in.</p>,
+            content: (
+              <div>
+                <p className="font-mono text-xs uppercase tracking-[0.3em] text-flame">Paint protection film</p>
+                <h2 className="mt-3 font-display text-[15vw] uppercase leading-[0.85] md:text-[8vw]">
+                  Coloured <span className="text-flame">PPF</span>
+                </h2>
+                <p className="mt-4 max-w-sm text-white/70">A new colour that also protects your paint — and peels off clean whenever you want.</p>
+              </div>
+            ),
           },
           {
             from: 0.4,
