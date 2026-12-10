@@ -1,5 +1,6 @@
 import type { MouseEvent } from "react";
 import { Kicker, Title } from "./ui";
+import { waLink } from "../config/site";
 
 // Swap any img for a dedicated photo later (e.g. /img/S4-interior.webp).
 const SERVICES = [
@@ -31,8 +32,12 @@ export default function Services() {
       </div>
       <div className="mt-16 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {SERVICES.map((s, i) => (
-          <article
+          <a
             key={s.title}
+            href={waLink(`Hi KasCar! I'm interested in ${s.title}. Can you share details and a quote?`)}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={`Ask about ${s.title} on WhatsApp`}
             data-reveal
             onMouseMove={spot}
             className="group relative flex flex-col overflow-hidden rounded-3xl border border-line bg-coal transition-colors duration-500 hover:border-flame/60"
@@ -53,11 +58,16 @@ export default function Services() {
             <div className="relative flex flex-1 flex-col px-7 pb-7 pt-3">
               <p className="flex-1 text-sm text-white/65">{s.text}</p>
               <div className="mt-6 flex items-end justify-between border-t border-line pt-5">
-                <span className="font-mono text-[10px] uppercase tracking-widest text-mute">Starting at</span>
-                <span className="font-display text-3xl">₹{s.price}</span>
+                <div>
+                  <span className="block font-mono text-[10px] uppercase tracking-widest text-mute">Starting at</span>
+                  <span className="font-display text-3xl">₹{s.price}</span>
+                </div>
+                <span className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-flame">
+                  Enquire <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+                </span>
               </div>
             </div>
-          </article>
+          </a>
         ))}
       </div>
     </section>

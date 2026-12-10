@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
 import ScrollSequence from "./ScrollSequence";
 import { Button, Kicker, Title } from "./ui";
-import { site, waLink } from "../config/site";
+import { site, timeSlots, waLink } from "../config/site";
 
 const SERVICES = ["Ceramic Coating", "Colour PPF", "Paint Correction", "Interior Detailing", "Graphene Coating", "Fresh Package", "Gloss Package", "Armour Package"];
 
@@ -18,6 +18,7 @@ function BookingForm() {
       `Car: ${d.car || "-"}`,
       `Service: ${d.service}`,
       `Preferred date: ${d.date || "Flexible"}`,
+      `Time: ${d.slot}`,
       d.note ? `Note: ${d.note}` : "",
     ].join("\n");
     window.open(waLink(msg), "_blank");
@@ -34,11 +35,18 @@ function BookingForm() {
         <input name="car" placeholder="Car (e.g. Hyundai Creta)" className={field} />
         <input name="date" type="date" className={`${field} [color-scheme:dark]`} />
       </div>
-      <select name="service" className={field} defaultValue={SERVICES[0]}>
-        {SERVICES.map((s) => (
-          <option key={s}>{s}</option>
-        ))}
-      </select>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <select name="service" aria-label="Service" className={field} defaultValue={SERVICES[0]}>
+          {SERVICES.map((s) => (
+            <option key={s}>{s}</option>
+          ))}
+        </select>
+        <select name="slot" aria-label="Preferred time" className={field} defaultValue={timeSlots[0]}>
+          {timeSlots.map((t) => (
+            <option key={t}>{t}</option>
+          ))}
+        </select>
+      </div>
       <textarea name="note" rows={3} placeholder="Anything we should know?" className={field} />
       <Button type="submit" className="justify-center">Send on WhatsApp</Button>
       <p className="text-center font-mono text-[10px] uppercase tracking-widest text-mute">

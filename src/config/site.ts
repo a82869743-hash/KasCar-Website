@@ -19,8 +19,23 @@ export const site = {
     youtube: "https://youtube.com/",
     facebook: "https://facebook.com/",
   },
-  rating: { score: "4.9", count: "320+" },
+  rating: { score: "4.9", count: "320+" }, // ⚠️ SAMPLE — use your real Google rating
+  // ⚠️ SAMPLE — shown under the hero. Use real numbers.
+  stats: { cars: "500+", since: "2019" },
+  instagramHandle: "@kascar",
 };
+
+export const timeSlots = ["Morning (9–12)", "Afternoon (12–4)", "Evening (4–8)"];
+
+// Edit freely — these show in the FAQ above the booking form.
+export const faqs = [
+  { q: "How long does a detail take?", a: "A Fresh wash takes about 3 hours. Gloss is a full day, and ceramic coating or PPF takes 2–3 days so every layer can cure properly." },
+  { q: "Do you pick up and drop the car?", a: "Yes — pickup and drop is available within the city. Mention it when you book on WhatsApp and we'll schedule it." },
+  { q: "What warranty do I get?", a: "Ceramic coatings come with a written warranty of up to 3 years and colour PPF up to 10 years, backed by the film manufacturer." },
+  { q: "Is EMI available?", a: "Yes, no-cost EMI is available on coatings and PPF through most credit cards. Ask us for the options." },
+  { q: "Will PPF damage my factory paint?", a: "No. Quality PPF peels off clean and actually protects the paint underneath from chips, scratches and UV." },
+  { q: "How do I maintain a ceramic coating?", a: "Wash every 1–2 weeks with a pH-neutral shampoo and avoid automatic brush washes. Your first maintenance wash with us is free on Armour." },
+];
 
 export const waLink = (text: string) =>
   `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;

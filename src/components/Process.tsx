@@ -53,7 +53,7 @@ export default function Process() {
     <section id="process" ref={root} className="relative h-[400vh] bg-black">
       <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden">
         <div className="px-[5vw]">
-          <Kicker>The KasCar method</Kicker>
+          <Kicker>After you book</Kicker>
           <Title className="mt-3 text-[12vw] md:text-[6vw]" lines={[<>Four steps. <span className="text-flame">Zero shortcuts.</span></>]} />
         </div>
         <div ref={track} className="mt-10 flex w-max gap-6 px-[5vw] will-change-transform">

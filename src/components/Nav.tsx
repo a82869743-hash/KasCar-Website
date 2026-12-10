@@ -5,12 +5,12 @@ import { site, waLink } from "../config/site";
 const LINKS = [
   ["hero", "Home"],
   ["story", "The Detail"],
-  ["process", "Process"],
   ["services", "Services"],
-  ["wash", "Car Wash"],
+  ["transformation", "Before / After"],
   ["ppf", "Colour PPF"],
-  ["packages", "Packages"],
   ["reviews", "Reviews"],
+  ["packages", "Packages"],
+  ["faq", "FAQ"],
   ["book", "Book Now"],
   ["visit", "Visit Us"],
 ] as const;

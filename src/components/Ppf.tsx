@@ -1,7 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { gsap } from "../lib/smooth";
 import ScrollSequence from "./ScrollSequence";
-import { Kicker, Title } from "./ui";
+import { Button, Kicker, Title } from "./ui";
+import { waLink } from "../config/site";
 
 const COLOURS = [
   { id: "orange", name: "Gloss Burnt Orange", hex: "#e8650f" },
@@ -111,6 +112,9 @@ function ColourPicker() {
               />
             ))}
           </div>
+          <Button className="mt-6 [text-shadow:none]" href={waLink(`Hi KasCar! I'd like a quote for ${c.name} colour PPF on my car.`)}>
+            Book {c.name}
+          </Button>
         </div>
       </div>
     </div>

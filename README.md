@@ -15,28 +15,35 @@ Deploys to Vercel / Netlify as a standard Vite app (build command `npm run build
 ## Edit your business details
 
 Everything business-specific lives in **`src/config/site.ts`**: phone, WhatsApp number, email, address,
-Google Maps search, opening hours, social links, rating and reviews.
+Google Maps search, opening hours, social links, Instagram handle, rating, hero stats, reviews,
+booking time slots and FAQs. Package prices per car size are in `src/components/Packages.tsx`.
 
-> ⚠️ The reviews, rating and stats in the hero are **samples** — replace them with your real numbers
-> and Google reviews before going live.
+> ⚠️ The reviews, rating, hero stats (cars detailed / since) and prices are **samples** — replace them
+> with your real numbers and Google reviews before going live.
+
+Once the site has a domain, set `VITE_SITE_URL` in `.env` (e.g. `https://kascar.in`) so the WhatsApp /
+social share preview (`public/og.jpg`) works. The Instagram strip in `Visit.tsx` uses studio images —
+swap them for your latest posts.
 
 ## Sections (in scroll order)
 
 | Section | File | Asset |
 |---|---|---|
-| Loader — 0→100 counter, DETAILING → KASCAR reveal, car drives off | `Loader.tsx` | car + wheel cutouts |
-| Scroll detailing story | `Story.tsx` | `V1` frames |
-| Hero | `Hero.tsx` | `B1` |
-| Process (horizontal scroll) | `Process.tsx` | `C1–C4` |
-| Services | `Services.tsx` | — |
-| Scroll to wash it | `Wash.tsx` | `V2` frames |
-| Look closer | `LookCloser.tsx` | `V3` video |
-| Find us / Follow us | `Visit.tsx` | map |
-| Colour PPF — wrap, 8-colour curtain picker, laid by hand | `Ppf.tsx` | `V4` frames, `B3-*`, `B5` |
-| Packages | `Packages.tsx` | — |
-| Reviews | `Reviews.tsx` | — |
+| Loader — full intro on the first visit, a 1s logo flash after that | `Loader.tsx` | car + wheel cutouts |
+| Hero — KASCAR wordmark, trust line | `Hero.tsx` | `B1` |
+| The detail — jet wash → foam → rinse → polish → gloss (two videos) | `Story.tsx` | `V2` + `V1` frames |
+| Services — each card opens WhatsApp | `Services.tsx` | photos |
 | Swirls to glass (before / after) | `BeforeAfter.tsx` | `A6`, `A7` |
+| Look closer — why ceramic lasts | `LookCloser.tsx` | `V3` video |
+| Colour PPF — wrap → 8-colour picker with "Book this colour" | `Ppf.tsx` | `V4` frames, `B3-*`, `B5` |
+| Reviews | `Reviews.tsx` | — |
+| Packages — car-size toggle, compare table | `Packages.tsx` | — |
+| Process — what happens after you book | `Process.tsx` | `C1–C4` |
+| FAQ | `Faq.tsx` | — |
 | Door up → booking form (WhatsApp) | `Finale.tsx` | `V5` frames, `B6` |
+| Find us / Follow us / Instagram | `Visit.tsx` | map |
+
+Also: an orange scroll-progress line, and on phones a Call / WhatsApp / Directions bar (`Chrome.tsx`).
 
 ## Assets
 
@@ -47,4 +54,4 @@ npm run assets   # needs ffmpeg + python3 with Pillow
 ```
 
 It resizes images to WebP, removes the corner watermark from the videos, turns the scroll videos into
-frame sequences (`public/seq/*`) and cuts the loader car and wheel out of their black background.
+frame sequences (`public/seq/*`, plus a lighter `public/seq-sm/*` set for phones) and cuts the loader car and wheel out of their black background.

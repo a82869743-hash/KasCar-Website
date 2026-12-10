@@ -44,3 +44,8 @@ html.lenis, html.lenis body { height: auto; }
   [data-reveal], .line-mask > span { opacity: 1 !important; transform: none !important; }
   .animate-marquee, .animate-marquee-rev { animation: none; }
 }
+
+@keyframes scrollhint {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(200%); }
+}

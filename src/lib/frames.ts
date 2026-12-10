@@ -13,8 +13,12 @@ export const SEQUENCES: Record<SequenceName, number> = {
   "V5-door-exit": 70,
 };
 
+// Phones get a lighter 720px set (about 40% of the size).
+const SMALL = typeof window !== "undefined" && Math.min(window.innerWidth, window.innerHeight) < 768 && window.innerWidth < 1024;
+const BASE = SMALL ? "/seq-sm" : "/seq";
+
 export const frameUrl = (name: SequenceName, i: number) =>
-  `/seq/${name}/${String(i + 1).padStart(3, "0")}.webp`;
+  `${BASE}/${name}/${String(i + 1).padStart(3, "0")}.webp`;
 
 const cache = new Map<string, HTMLImageElement>();
 const pending = new Map<string, Promise<HTMLImageElement>>();

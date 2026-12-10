@@ -15,7 +15,8 @@ const BRAND = "KASCAR";
 /** Assets the first screens need, so the site is ready when the loader leaves. */
 function criticalAssets() {
   const urls = ["/img/car-cutout.webp", "/img/wheel-cutout.webp", "/img/B1-studio-clean.webp"];
-  for (let i = 0; i < SEQUENCES["V1-detail-story"]; i++) urls.push(frameUrl("V1-detail-story", i));
+  // the Story opens on the wash video
+  for (let i = 0; i < SEQUENCES["V2-wash-spray"]; i++) urls.push(frameUrl("V2-wash-spray", i));
   return urls;
 }
 
@@ -202,6 +203,36 @@ export default function Loader({ onDone }: { onDone: () => void }) {
         <div className="mt-5 h-px w-full bg-white/10">
           <div ref={bar} className="h-full origin-left scale-x-0 bg-flame" />
         </div>
+      </div>
+    </div>
+  );
+}
+
+/** Returning visitors: a one-second KASCAR flash instead of the full intro. */
+export function QuickLoader({ onDone }: { onDone: () => void }) {
+  const root = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const q = gsap.utils.selector(root);
+    const ctx = gsap.context(() => {
+      gsap.set(q(".brand-letter"), { yPercent: 115 });
+      gsap
+        .timeline({ onComplete: onDone })
+        .to(q(".brand-letter"), { yPercent: 0, duration: 0.5, stagger: 0.04, ease: "power4.out" })
+        .to(root.current, { clipPath: "inset(0% 0% 100% 0%)", duration: 0.7, ease: "power4.inOut" }, 0.65);
+    }, root);
+    // start fetching the first frames meanwhile
+    criticalAssets().slice(0, 12).forEach((u) => loadImage(u));
+    return () => ctx.revert();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  return (
+    <div ref={root} className="fixed inset-0 z-[200] grid place-items-center bg-black" style={{ clipPath: "inset(0% 0% 0% 0%)" }} aria-label="Loading" role="status">
+      <div className="flex font-display text-[22vw] leading-none md:text-[14vw]">
+        {BRAND.split("").map((l, i) => (
+          <span key={i} className="inline-block overflow-hidden">
+            <span className={`brand-letter inline-block ${i < 3 ? "text-white" : "text-flame"}`}>{l}</span>
+          </span>
+        ))}
       </div>
     </div>
   );

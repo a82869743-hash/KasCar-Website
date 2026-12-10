@@ -7,6 +7,8 @@ const SOCIALS = [
   ["Facebook", site.socials.facebook, "Offers & updates"],
 ] as const;
 
+const IG = ["/img/B4-macro.webp", "/img/B3-lime.webp", "/img/C3-polish.webp", "/img/S4-interior.webp", "/img/B3-blue.webp", "/img/B5-ppf-hand.webp"];
+
 /** Directions, hours and socials. */
 export default function Visit() {
   return (
@@ -73,6 +75,26 @@ export default function Visit() {
               <span className="text-2xl transition-transform group-hover:-rotate-45">→</span>
             </a>
           </div>
+        </div>
+      </div>
+
+      {/* Instagram strip — swap these for your latest posts */}
+      <div className="mt-20">
+        <div className="flex items-end justify-between gap-4">
+          <p data-reveal className="font-display text-3xl uppercase md:text-5xl">
+            Latest on <span className="text-flame">Instagram</span>
+          </p>
+          <a data-reveal href={site.socials.instagram} target="_blank" rel="noreferrer" className="font-mono text-xs uppercase tracking-[0.2em] text-white/60 hover:text-flame">
+            {site.instagramHandle} →
+          </a>
+        </div>
+        <div className="mt-8 grid grid-cols-3 gap-2 md:grid-cols-6 md:gap-3">
+          {IG.map((src) => (
+            <a key={src} data-reveal href={site.socials.instagram} target="_blank" rel="noreferrer" aria-label="Open KasCar on Instagram" className="group relative aspect-square overflow-hidden rounded-xl border border-line">
+              <img src={src} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
+              <span className="absolute inset-0 grid place-items-center bg-black/50 font-mono text-[10px] uppercase tracking-widest opacity-0 transition-opacity group-hover:opacity-100">View</span>
+            </a>
+          ))}
         </div>
       </div>
     </section>

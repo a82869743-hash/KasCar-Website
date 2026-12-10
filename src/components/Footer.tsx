@@ -5,8 +5,8 @@ import { Button } from "./ui";
 
 const LINKS = [
   ["hero", "Home"],
-  ["process", "Process"],
   ["services", "Services"],
+  ["faq", "FAQ"],
   ["ppf", "Colour PPF"],
   ["packages", "Packages"],
   ["book", "Book"],
@@ -112,7 +112,7 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="flex justify-between px-[5vw] pb-6 font-mono text-[10px] uppercase tracking-widest text-mute">
+      <div className="flex justify-between px-[5vw] pb-28 font-mono md:pb-6 text-[10px] uppercase tracking-widest text-mute">
         <span>© {new Date().getFullYear()} {site.name} · {site.tagline}</span>
         <button onClick={() => scrollToId("top")} className="hover:text-flame">
           Back to top ↑

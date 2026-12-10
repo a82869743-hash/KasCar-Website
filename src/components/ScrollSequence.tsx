@@ -9,9 +9,14 @@ export type Caption = {
   className?: string; // positioning
 };
 
+/** One video's frames inside a sequence; several play back to back. */
+export type Segment = { name: SequenceName; start?: number; end?: number };
+
 type Props = {
   id?: string;
-  name: SequenceName;
+  /** A single video, or use `segments` to chain several. */
+  name?: SequenceName;
+  segments?: Segment[];
   /** Scroll length in viewport heights. */
   length?: number;
   captions?: Caption[];
@@ -31,13 +36,23 @@ type Props = {
  * A pinned full-screen canvas that plays a video's frames as you scroll.
  * Frames load lazily when the section is within ~2 screens.
  */
-export default function ScrollSequence({ id, name, length = 4, captions = [], overlay, hud = true, onProgress, children, startFrame = 0 }: Props) {
+export default function ScrollSequence({ id, name, segments, length = 4, captions = [], overlay, hud = true, onProgress, children, startFrame = 0 }: Props) {
   const section = useRef<HTMLElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const capRefs = useRef<(HTMLDivElement | null)[]>([]);
   const counter = useRef<HTMLSpanElement>(null);
   const bar = useRef<HTMLDivElement>(null);
-  const count = SEQUENCES[name];
+  // flatten the segments into one list of frame urls
+  const segs: Segment[] = segments ?? [{ name: name!, start: startFrame }];
+  const urls: string[] = [];
+  const cuts: number[] = []; // index where each later segment starts
+  segs.forEach((sg, k) => {
+    if (k > 0) cuts.push(urls.length);
+    const end = sg.end ?? SEQUENCES[sg.name];
+    for (let i = sg.start ?? 0; i < end; i++) urls.push(frameUrl(sg.name, i));
+  });
+  const count = urls.length;
+  const key = urls[0] + count;
   const state = useRef({ frame: 0, drawn: -1 });
 
   useEffect(() => {
@@ -50,10 +65,10 @@ export default function ScrollSequence({ id, name, length = 4, captions = [], ov
       // nearest loaded frame on either side of the target
       const t = state.current.frame;
       let f = t;
-      let img = cached(frameUrl(name, t));
+      let img = cached(urls[t]);
       for (let d = 1; !img && d < count; d++) {
-        if (t - d >= 0 && (img = cached(frameUrl(name, t - d)))) f = t - d;
-        else if (t + d < count && (img = cached(frameUrl(name, t + d)))) f = t + d;
+        if (t - d >= 0 && (img = cached(urls[t - d]))) f = t - d;
+        else if (t + d < count && (img = cached(urls[t + d]))) f = t + d;
       }
       if (!img || !img.naturalWidth) return;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -63,8 +78,8 @@ export default function ScrollSequence({ id, name, length = 4, captions = [], ov
         cvs.height = Math.round(h * dpr);
         state.current.drawn = -1;
       }
-      if (state.current.drawn === f) return;
-      state.current.drawn = f;
+      if (state.current.drawn === t * 10000 + f) return;
+      state.current.drawn = t * 10000 + f;
       // portrait screens: fit the whole frame; landscape: fill
       const cr = w / h;
       const scale = cr < 1 ? Math.min(w / img.naturalWidth, (h * 0.62) / img.naturalHeight) : Math.max(w / img.naturalWidth, h / img.naturalHeight);
@@ -73,13 +88,19 @@ export default function ScrollSequence({ id, name, length = 4, captions = [], ov
       ctx.fillStyle = "#000";
       ctx.fillRect(0, 0, w, h);
       ctx.drawImage(img, (w - dw) / 2, (h - dh) / 2 - (cr < 1 ? h * 0.04 : 0), dw, dh);
+      // dip to black around a cut between two videos
+      const near = cuts.reduce((m, c) => Math.min(m, Math.abs(t - c + 0.5)), Infinity);
+      if (near < 4) {
+        ctx.fillStyle = `rgba(0,0,0,${(1 - near / 4) * 0.95})`;
+        ctx.fillRect(0, 0, w, h);
+      }
     };
     const request = () => {
       if (!raf) raf = requestAnimationFrame(draw);
     };
 
     // first frame right away, the rest when we get close
-    loadImage(frameUrl(name, startFrame)).then(request);
+    loadImage(urls[0]).then(request);
     let started = false;
     const io = new IntersectionObserver(
       ([e]) => {
@@ -87,10 +108,10 @@ export default function ScrollSequence({ id, name, length = 4, captions = [], ov
         started = true;
         // coarse to fine: every 8th frame first so scrubbing works right away, then fill the gaps
         const order: number[] = [];
-        const seen = new Set([startFrame]);
+        const seen = new Set([0]);
         for (const step of [8, 4, 2, 1])
-          for (let i = startFrame; i < count; i += step) if (!seen.has(i)) (seen.add(i), order.push(i));
-        order.forEach((i) => loadImage(frameUrl(name, i)).then(() => (state.current.drawn = -1, request())));
+          for (let i = 0; i < count; i += step) if (!seen.has(i)) (seen.add(i), order.push(i));
+        order.forEach((i) => loadImage(urls[i]).then(() => (state.current.drawn = -1, request())));
       },
       { rootMargin: "500% 0px" },
     );
@@ -98,7 +119,7 @@ export default function ScrollSequence({ id, name, length = 4, captions = [], ov
 
     const fade = 0.035;
     const apply = (p: number) => {
-        state.current.frame = Math.min(count - 1, startFrame + Math.round(p * (count - 1 - startFrame)));
+        state.current.frame = Math.min(count - 1, Math.round(p * (count - 1)));
         request();
         captions.forEach((c, i) => {
           const el = capRefs.current[i];
@@ -130,7 +151,7 @@ export default function ScrollSequence({ id, name, length = 4, captions = [], ov
       cancelAnimationFrame(raf);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [name]);
+  }, [key]);
 
   return (
     <section id={id} ref={section} className="relative bg-black" style={{ height: `${length * 100}vh` }}>

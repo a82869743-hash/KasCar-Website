@@ -7,7 +7,7 @@ const FACTS = [
   ["5 yrs", "Longest protection plan"],
 ];
 
-/** Macro water-drop film with a scaling headline. */
+/** Ceramic coating close-up: follows the before/after to explain why the shine lasts. */
 export default function LookCloser() {
   const root = useRef<HTMLElement>(null);
   const video = useRef<HTMLVideoElement>(null);
@@ -39,6 +39,7 @@ export default function LookCloser() {
       />
       <div className="absolute inset-0 bg-black/45" />
       <div className="relative px-[5vw] text-center">
+        <p data-reveal className="mb-5 font-mono text-xs uppercase tracking-[0.3em] text-flame">Why the shine lasts · Ceramic coating</p>
         <h2 className="lc-title font-display text-[22vw] uppercase leading-[0.8] md:text-[14vw]">
           Look <span className="text-flame">closer.</span>
         </h2>

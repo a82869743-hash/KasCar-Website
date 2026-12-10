@@ -21,7 +21,7 @@ export default function BeforeAfter() {
   }, []);
 
   return (
-    <section ref={root} className="relative h-[300vh] bg-black">
+    <section id="transformation" ref={root} className="relative h-[300vh] bg-black">
       <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden">
         <div className="absolute left-[5vw] top-[12vh] z-10">
           <Kicker>The transformation</Kicker>
