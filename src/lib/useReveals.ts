@@ -11,7 +11,7 @@ export function useReveals(enabled: boolean) {
     if (!enabled) return;
     const ctx = gsap.context(() => {
       ScrollTrigger.batch("[data-reveal]", {
-        start: "top 88%",
+        start: "top 98%",
         once: true,
         onEnter: (els) =>
           gsap.to(els, { opacity: 1, y: 0, duration: 1, ease: "power3.out", stagger: 0.08 }),
