@@ -22,15 +22,17 @@ export default function App() {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    window.history.scrollRestoration = "manual";
     window.scrollTo(0, 0);
     const lenis = initSmoothScroll();
+    lenis.scrollTo(0, { immediate: true, force: true });
     lenis.stop();
   }, []);
 
   useEffect(() => {
     if (!ready) return;
-    initSmoothScroll().start();
+    const lenis = initSmoothScroll();
+    lenis.scrollTo(0, { immediate: true, force: true });
+    lenis.start();
     ScrollTrigger.refresh();
   }, [ready]);
 
