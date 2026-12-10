@@ -6,7 +6,7 @@ const SERVICES = [
   { title: "Ceramic Coating", img: "/img/B4-macro.webp", text: "A hard, hydrophobic glass layer — water beads, dirt slides off and the wet-look gloss lasts for years.", price: "14,999", tag: "Most booked" },
   { title: "Colour PPF", img: "/img/B5-ppf-hand.webp", text: "Self-healing urethane film in eight colours. Change the look and armour the paint in one go.", price: "49,999", tag: "New" },
   { title: "Paint Correction", img: "/img/C3-polish.webp", text: "Machine polishing that removes swirls, oxidation and light scratches to reveal a true mirror finish.", price: "7,999" },
-  { title: "Interior Detailing", img: "/img/B6-golden-hour.webp", text: "Steam, extraction, leather conditioning and odour removal — a cabin that feels factory fresh.", price: "3,499" },
+  { title: "Interior Detailing", img: "/img/S4-interior.webp", text: "Steam, extraction, leather conditioning and odour removal — a cabin that feels factory fresh.", price: "3,499" },
   { title: "Graphene Coating", img: "/img/C4-coat.webp", text: "Next-gen coating with better heat dispersion and fewer water spots. Built for daily drivers.", price: "19,999" },
   { title: "Wheels, Glass & Trim", img: "/img/A2-wheel.webp", text: "Wheel coating, glass repellent, headlight restoration and trim revival — the finishing touches.", price: "1,999" },
 ];
