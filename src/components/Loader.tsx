@@ -15,8 +15,7 @@ const BRAND = "KASCAR";
 /** Assets the first screens need, so the site is ready when the loader leaves. */
 function criticalAssets() {
   const urls = ["/img/car-cutout.webp", "/img/wheel-cutout.webp", "/img/B1-studio-clean.webp"];
-  // the Story opens on the wash video
-  for (let i = 0; i < SEQUENCES["V2-wash-spray"]; i++) urls.push(frameUrl("V2-wash-spray", i));
+  for (let i = 0; i < SEQUENCES["V1-detail-story"]; i++) urls.push(frameUrl("V1-detail-story", i));
   return urls;
 }
 

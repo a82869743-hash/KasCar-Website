@@ -2,7 +2,7 @@ import ScrollSequence from "./ScrollSequence";
 
 const Stage = ({ n, title, accent, text }: { n: string; title: string; accent: string; text: string }) => (
   <div>
-    <p className="font-mono text-xs uppercase tracking-[0.3em] text-flame">{n} / 05</p>
+    <p className="font-mono text-xs uppercase tracking-[0.3em] text-flame">{n} / 04</p>
     <h2 className="mt-3 font-display text-[13vw] uppercase leading-[0.85] md:text-[7.5vw]">
       {title}
       <br />
@@ -12,19 +12,13 @@ const Stage = ({ n, title, accent, text }: { n: string; title: string; accent: s
   </div>
 );
 
-/**
- * Opening scroll story: the studio jet wash blasts the mud off (wash video),
- * then cuts to the side view already in snow foam and finishes glossy (detail video).
- */
+/** Opening scroll story: the car gets detailed frame-by-frame as you scroll. */
 export default function Story() {
   return (
     <ScrollSequence
       id="story"
-      segments={[
-        { name: "V2-wash-spray" },
-        { name: "V1-detail-story", start: 30 },
-      ]}
-      length={6.5}
+      name="V1-detail-story"
+      length={5}
       overlay={
         <>
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/60" />
@@ -34,7 +28,7 @@ export default function Story() {
       captions={[
         {
           from: 0,
-          to: 0.12,
+          to: 0.2,
           className: "left-[6%] top-[16%] md:top-[18%]",
           content: (
             <div>
@@ -50,34 +44,28 @@ export default function Story() {
           ),
         },
         {
-          from: 0.12,
-          to: 0.56,
+          from: 0.2,
+          to: 0.45,
           className: "bottom-[10%] left-[6%] md:bottom-[14%]",
-          content: <Stage n="01" title="Jet" accent="wash." text="Touchless pre-wash and a high-pressure jet blast the mud off before a mitt ever touches your paint." />,
+          content: <Stage n="01" title="Snow" accent="foam." text="pH-neutral foam soaks in and lifts the grime off before a mitt ever touches your paint." />,
         },
         {
-          from: 0.6,
-          to: 0.7,
+          from: 0.45,
+          to: 0.72,
           className: "bottom-[10%] right-[6%] text-right md:bottom-[14%] [&_p]:ml-auto",
-          content: <Stage n="02" title="Snow" accent="foam." text="pH-neutral foam soaks in and lifts the fine grime that's left." />,
+          content: <Stage n="02" title="Rinse &" accent="decon." text="High-pressure rinse, iron fallout remover and clay — every bonded speck, gone." />,
         },
         {
-          from: 0.7,
-          to: 0.82,
+          from: 0.72,
+          to: 0.9,
           className: "bottom-[10%] left-[6%] md:bottom-[14%]",
-          content: <Stage n="03" title="Rinse &" accent="decon." text="Filtered soft-water rinse, iron remover and clay — every bonded speck, gone." />,
+          content: <Stage n="03" title="Correct &" accent="polish." text="Machine polishing removes swirls and brings back the depth your paint had on day one." />,
         },
         {
-          from: 0.82,
-          to: 0.92,
-          className: "bottom-[10%] right-[6%] text-right md:bottom-[14%] [&_p]:ml-auto",
-          content: <Stage n="04" title="Correct &" accent="polish." text="Machine polishing removes swirls and brings back the depth your paint had on day one." />,
-        },
-        {
-          from: 0.92,
+          from: 0.9,
           to: 1,
-          className: "bottom-[10%] left-[6%] md:bottom-[14%]",
-          content: <Stage n="05" title="Leave" accent="glossy." text="Locked in with ceramic. Water beads, dirt slides off, the shine stays for years." />,
+          className: "bottom-[10%] right-[6%] text-right md:bottom-[14%] [&_p]:ml-auto",
+          content: <Stage n="04" title="Leave" accent="glossy." text="Locked in with ceramic. Water beads, dirt slides off, the shine stays for years." />,
         },
       ]}
     />
