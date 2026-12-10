@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { gsap } from "../lib/smooth";
 import ScrollSequence from "./ScrollSequence";
 import { Kicker, Title } from "./ui";
@@ -52,6 +52,10 @@ function ColourPicker() {
       .to(curtainEl.current, { yPercent: 120, duration: 0.6, ease: "power2.out" });
   };
 
+  useLayoutEffect(() => {
+    gsap.set(curtainEl.current, { yPercent: -120 });
+  }, []);
+
   useEffect(() => {
     // preload all colours so a click swaps instantly behind the curtain
     COLOURS.forEach((c) => (new Image().src = `/img/B3-${c.id}.webp`));
@@ -59,7 +63,7 @@ function ColourPicker() {
 
   const c = COLOURS[active];
   return (
-    <div ref={root} className="relative h-[100svh] overflow-hidden bg-black">
+    <div ref={root} className="absolute inset-0 overflow-hidden bg-black">
       {COLOURS.map((col, i) => (
         <img
           key={col.id}
@@ -72,7 +76,7 @@ function ColourPicker() {
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black via-black/10 to-black/50" />
 
       {/* the film curtain */}
-      <div ref={curtainEl} className="pointer-events-none absolute inset-x-0 -top-[10%] h-[120%]" style={{ transform: "translateY(-120%)" }}>
+      <div ref={curtainEl} className="pointer-events-none absolute inset-x-0 -top-[10%] h-[120%]">
         <div
           className="absolute inset-0"
           style={{
@@ -115,6 +119,7 @@ function ColourPicker() {
 
 export default function Ppf() {
   const hand = useRef<HTMLDivElement>(null);
+  const pickerLayer = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const ctx = gsap.context(() => {
       gsap.fromTo(".hand-img", { scale: 1.3 }, { scale: 1, ease: "none", scrollTrigger: { trigger: hand.current, start: "top bottom", end: "bottom top", scrub: true } });
@@ -135,18 +140,25 @@ export default function Ppf() {
 
       <ScrollSequence
         name="V4-ppf-wrap"
-        length={3.5}
+        length={5}
+        onProgress={(p) => {
+          const el = pickerLayer.current;
+          if (!el) return;
+          const o = Math.min(1, Math.max(0, (p - 0.72) / 0.08));
+          el.style.opacity = String(o);
+          el.style.pointerEvents = o > 0.6 ? "auto" : "none";
+        }}
         overlay={<div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/50" />}
         captions={[
           {
             from: 0,
-            to: 0.5,
+            to: 0.4,
             className: "left-[6%] top-[18%]",
             content: <p className="font-display text-[15vw] uppercase leading-[0.85] md:text-[8vw]">Black in.</p>,
           },
           {
-            from: 0.5,
-            to: 1,
+            from: 0.4,
+            to: 0.72,
             className: "left-[6%] top-[18%]",
             content: (
               <p className="font-display text-[15vw] uppercase leading-[0.85] md:text-[8vw]">
@@ -157,9 +169,12 @@ export default function Ppf() {
             ),
           },
         ]}
-      />
-
-      <ColourPicker />
+      >
+        {/* after the wrap finishes, the same stage turns into the colour picker */}
+        <div ref={pickerLayer} className="absolute inset-0 z-20" style={{ opacity: 0, pointerEvents: "none" }}>
+          <ColourPicker />
+        </div>
+      </ScrollSequence>
 
       <section ref={hand} className="relative grid min-h-screen items-center overflow-hidden bg-black md:grid-cols-2">
         <div className="relative h-[60vh] overflow-hidden md:h-full">

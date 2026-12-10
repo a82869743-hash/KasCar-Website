@@ -21,13 +21,15 @@ type Props = {
   hud?: boolean;
   /** Optional hook with live progress. */
   onProgress?: (p: number) => void;
+  /** Extra layers inside the pinned stage (rendered on top). */
+  children?: ReactNode;
 };
 
 /**
  * A pinned full-screen canvas that plays a video's frames as you scroll.
  * Frames load lazily when the section is within ~2 screens.
  */
-export default function ScrollSequence({ id, name, length = 4, captions = [], overlay, hud = true, onProgress }: Props) {
+export default function ScrollSequence({ id, name, length = 4, captions = [], overlay, hud = true, onProgress, children }: Props) {
   const section = useRef<HTMLElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const capRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -144,6 +146,7 @@ export default function ScrollSequence({ id, name, length = 4, captions = [], ov
             <span>{String(count).padStart(3, "0")}</span>
           </div>
         )}
+        {children}
       </div>
     </section>
   );
