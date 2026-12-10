@@ -14,7 +14,7 @@ const BRAND = "KASCAR";
 
 /** Assets the first screens need, so the site is ready when the loader leaves. */
 function criticalAssets() {
-  const urls = ["/img/car-cutout.webp", "/img/wheel-cutout.webp", "/img/B1-studio-clean.webp"];
+  const urls = ["/img/car-cutout-white.webp", "/img/wheel-cutout.webp", "/img/B3-white.webp"];
   for (let i = 0; i < SEQUENCES["V1-detail-story"]; i++) urls.push(frameUrl("V1-detail-story", i));
   return urls;
 }
@@ -170,7 +170,7 @@ export default function Loader({ onDone }: { onDone: () => void }) {
         {/* car */}
         <div className="car relative mt-[14vh] w-[min(92vw,1180px)] will-change-transform">
           <div className="trail pointer-events-none absolute right-[92%] top-[38%] h-[22%] w-[120vw] origin-right bg-gradient-to-l from-flame via-ember/40 to-transparent opacity-0 blur-md" />
-          <img src="/img/car-cutout.webp" alt="KasCar hypercar" className="car-img relative block w-full" draggable={false} />
+          <img src="/img/car-cutout-white.webp" alt="KasCar pearl white hypercar" className="car-img relative block w-full" draggable={false} />
           {WHEELS.map((w, i) => (
             <img
               key={i}
