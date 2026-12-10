@@ -27,6 +27,7 @@ seq() { # name fps
   echo "$1: $(ls "$dir" | wc -l) frames"
 }
 seq V1-detail-story 12
+seq V2-wash-spray 12
 seq V4-ppf-wrap 14
 seq V5-door-exit 14
 

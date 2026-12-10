@@ -2,11 +2,13 @@
 
 export type SequenceName =
   | "V1-detail-story"
+  | "V2-wash-spray"
   | "V4-ppf-wrap"
   | "V5-door-exit";
 
 export const SEQUENCES: Record<SequenceName, number> = {
   "V1-detail-story": 96,
+  "V2-wash-spray": 96,
   "V4-ppf-wrap": 70,
   "V5-door-exit": 70,
 };
