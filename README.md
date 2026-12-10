@@ -34,7 +34,7 @@ swap them for your latest posts.
 | The detail — dirty → jet wash → foam → rinse → polish → gloss (steps 01–05) | `Story.tsx` | `V2` frames |
 | Services — each card opens WhatsApp | `Services.tsx` | photos |
 | Swirls to glass (before / after) | `BeforeAfter.tsx` | `A6`, `A7` |
-| Look closer — compact ceramic block joined to the before/after | `LookCloser.tsx` | `V3` video |
+| Look closer — why ceramic lasts | `LookCloser.tsx` | `V3` video |
 | Colour PPF — wrap → 8-colour picker with "Book this colour" | `Ppf.tsx` | `V4` frames, `B3-*`, `B5` |
 | Reviews | `Reviews.tsx` | — |
 | Packages — car-size toggle, compare table | `Packages.tsx` | — |
