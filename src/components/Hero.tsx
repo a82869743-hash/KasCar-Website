@@ -19,30 +19,29 @@ export default function Hero() {
   }, []);
 
   return (
-    <section id="hero" ref={root} className="grain relative flex min-h-[100svh] items-end overflow-hidden pb-28 pt-32 md:pb-[8vh]">
-      <img src="/img/B1-studio-clean.webp" alt="Black hypercar in the KasCar studio under orange hexagon lights" className="hero-bg absolute inset-0 h-full w-full object-cover" />
-      {/* lighter shading so the car stays bright; just enough on the left for the wordmark */}
-      <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/25 to-transparent" />
-      <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black to-transparent" />
+    <section id="hero" ref={root} className="grain relative isolate flex min-h-[100svh] items-end overflow-hidden bg-black pb-28 pt-32 md:pb-[8vh]">
+      {/* photo fills the top ~3/4 so the car ends above the centred text */}
+      <div className="absolute inset-x-0 top-0 h-[72%] overflow-hidden md:h-[76%]">
+        <img src="/img/B1-studio-clean.webp" alt="Black hypercar in the KasCar studio under orange hexagon lights" className="hero-bg absolute inset-0 h-full w-full object-cover object-[center_75%]" />
+        <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black to-transparent" />
+      </div>
+      <div className="absolute inset-0 -z-10 bg-black" />
       <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/60 to-transparent" />
 
-      <div className="relative w-full px-[5vw]">
-        <h1 data-lines className="font-display uppercase leading-[0.82] tracking-tight">
+      <div className="relative w-full px-[5vw] text-center">
+        <h1 data-lines className="font-display uppercase leading-[1] tracking-tight">
           <span className="line-mask">
-            <span className="text-[30vw] md:text-[15vw]">
-              KAS<span className="text-flame">CAR</span>
+            <span className="text-[8.5vw] text-white md:text-[3.6vw]">
+              Detailing <span className="text-flame">·</span> Ceramic <span className="text-flame">·</span> Colour PPF
             </span>
           </span>
-          <span className="line-mask">
-            <span className="block text-[7.2vw] leading-[1.2] text-white/90 md:text-[3.4vw]">Detailing · Ceramic · Colour PPF</span>
-          </span>
         </h1>
-        <p data-reveal className="mt-5 max-w-md text-white/70">Detailing, ceramic coating & colour PPF — done properly.</p>
-        <div data-reveal className="mt-7 flex flex-wrap gap-3">
+        <p data-reveal className="mx-auto mt-3 max-w-md text-white/70">Detailing, ceramic coating & colour PPF — done properly.</p>
+        <div data-reveal className="mt-7 flex flex-wrap justify-center gap-3">
           <Button href={waLink("Hi KasCar! I'd like to book a detail.")}>Book your detail</Button>
           <Button to="packages" variant="ghost">Packages</Button>
         </div>
-        <p data-reveal className="mt-7 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[11px] uppercase tracking-[0.2em] text-white/60">
+        <p data-reveal className="mt-7 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 font-mono text-[11px] uppercase tracking-[0.2em] text-white/60">
           <span><span className="text-flame">★</span> {site.rating.score} Google</span>
           <span className="h-3 w-px bg-white/25" />
           <span>{site.stats.cars} cars detailed</span>
