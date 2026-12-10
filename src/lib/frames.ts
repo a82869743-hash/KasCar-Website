@@ -1,0 +1,52 @@
+// Image cache + preloading for scroll-scrubbed frame sequences.
+
+export type SequenceName =
+  | "V1-detail-story"
+  | "V2-wash-spray"
+  | "V4-ppf-wrap"
+  | "V5-door-exit";
+
+export const SEQUENCES: Record<SequenceName, number> = {
+  "V1-detail-story": 96,
+  "V2-wash-spray": 96,
+  "V4-ppf-wrap": 70,
+  "V5-door-exit": 70,
+};
+
+export const frameUrl = (name: SequenceName, i: number) =>
+  `/seq/${name}/${String(i + 1).padStart(3, "0")}.webp`;
+
+const cache = new Map<string, HTMLImageElement>();
+const pending = new Map<string, Promise<HTMLImageElement>>();
+
+export function loadImage(url: string): Promise<HTMLImageElement> {
+  const hit = cache.get(url);
+  if (hit) return Promise.resolve(hit);
+  const inflight = pending.get(url);
+  if (inflight) return inflight;
+  const p = new Promise<HTMLImageElement>((resolve) => {
+    const img = new Image();
+    img.decoding = "async";
+    img.onload = () => {
+      cache.set(url, img);
+      resolve(img);
+    };
+    img.onerror = () => resolve(img); // never block the page on one bad frame
+    img.src = url;
+  });
+  pending.set(url, p);
+  return p;
+}
+
+export const cached = (url: string) => cache.get(url);
+
+/** Loads every frame of a sequence, reporting progress 0..1. */
+export async function loadSequence(name: SequenceName, onProgress?: (p: number) => void) {
+  const count = SEQUENCES[name];
+  let done = 0;
+  await Promise.all(
+    Array.from({ length: count }, (_, i) =>
+      loadImage(frameUrl(name, i)).then(() => onProgress?.(++done / count)),
+    ),
+  );
+}

@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #000000;
+  --color-coal: #0b0b0c;
+  --color-soot: #121214;
+  --color-line: #232327;
+  --color-mute: #9a9aa3;
+  --color-flame: #ff7a00;
+  --color-ember: #ff4d00;
+  --font-display: "Anton", "Impact", sans-serif;
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+html { background: #000; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+::selection { background: var(--color-flame); color: #000; }
+
+/* Big outlined display text */
+.stroke-text { -webkit-text-stroke: 1.5px rgba(255,255,255,.22); color: transparent; }
+.stroke-flame { -webkit-text-stroke: 1.5px var(--color-flame); color: transparent; }
+
+/* Elements revealed on scroll (driven by gsap in useReveals) */
+[data-reveal] { opacity: 0; transform: translateY(40px); }
+.line-mask { display: block; overflow: hidden; padding-bottom: .04em; }
+.line-mask > span { display: block; transform: translateY(105%); }
+
+.grain::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .07; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.hex-bg {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0l28 16v32L28 64 0 48V16zM28 64v33' fill='none' stroke='%23ff7a00' stroke-opacity='.08'/%3E%3C/svg%3E");
+}
+
+@keyframes marquee { to { transform: translateX(-50%); } }
+.animate-marquee { animation: marquee 40s linear infinite; }
+.animate-marquee-rev { animation: marquee 46s linear infinite reverse; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal], .line-mask > span { opacity: 1 !important; transform: none !important; }
+  .animate-marquee, .animate-marquee-rev { animation: none; }
+}

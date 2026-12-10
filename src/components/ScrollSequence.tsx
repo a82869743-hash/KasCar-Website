@@ -1,0 +1,150 @@
+import { useEffect, useRef, type ReactNode } from "react";
+import { ScrollTrigger } from "../lib/smooth";
+import { SEQUENCES, cached, frameUrl, loadImage, type SequenceName } from "../lib/frames";
+
+export type Caption = {
+  from: number; // scroll progress 0..1 where it appears
+  to: number; // ...and disappears
+  content: ReactNode;
+  className?: string; // positioning
+};
+
+type Props = {
+  id?: string;
+  name: SequenceName;
+  /** Scroll length in viewport heights. */
+  length?: number;
+  captions?: Caption[];
+  /** Static overlay (vignettes, labels). */
+  overlay?: ReactNode;
+  /** Show the frame counter + progress rail. */
+  hud?: boolean;
+  /** Optional hook with live progress. */
+  onProgress?: (p: number) => void;
+};
+
+/**
+ * A pinned full-screen canvas that plays a video's frames as you scroll.
+ * Frames load lazily when the section is within ~2 screens.
+ */
+export default function ScrollSequence({ id, name, length = 4, captions = [], overlay, hud = true, onProgress }: Props) {
+  const section = useRef<HTMLElement>(null);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const capRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const counter = useRef<HTMLSpanElement>(null);
+  const bar = useRef<HTMLDivElement>(null);
+  const count = SEQUENCES[name];
+  const state = useRef({ frame: 0, drawn: -1 });
+
+  useEffect(() => {
+    const cvs = canvas.current!;
+    const ctx = cvs.getContext("2d")!;
+    let raf = 0;
+
+    const draw = () => {
+      raf = 0;
+      // nearest loaded frame at or before the target
+      let f = state.current.frame;
+      let img = cached(frameUrl(name, f));
+      while (!img && f > 0) img = cached(frameUrl(name, --f));
+      if (!img || !img.naturalWidth) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = cvs.clientWidth, h = cvs.clientHeight;
+      if (cvs.width !== Math.round(w * dpr) || cvs.height !== Math.round(h * dpr)) {
+        cvs.width = Math.round(w * dpr);
+        cvs.height = Math.round(h * dpr);
+        state.current.drawn = -1;
+      }
+      if (state.current.drawn === f) return;
+      state.current.drawn = f;
+      // portrait screens: fit the whole frame; landscape: fill
+      const cr = w / h;
+      const scale = cr < 1 ? Math.min(w / img.naturalWidth, (h * 0.62) / img.naturalHeight) : Math.max(w / img.naturalWidth, h / img.naturalHeight);
+      const dw = img.naturalWidth * scale, dh = img.naturalHeight * scale;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.fillStyle = "#000";
+      ctx.fillRect(0, 0, w, h);
+      ctx.drawImage(img, (w - dw) / 2, (h - dh) / 2 - (cr < 1 ? h * 0.04 : 0), dw, dh);
+    };
+    const request = () => {
+      if (!raf) raf = requestAnimationFrame(draw);
+    };
+
+    // first frame right away, the rest when we get close
+    loadImage(frameUrl(name, 0)).then(request);
+    let started = false;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting || started) return;
+        started = true;
+        for (let i = 1; i < count; i++) loadImage(frameUrl(name, i)).then(() => i === state.current.frame && request());
+      },
+      { rootMargin: "200% 0px" },
+    );
+    io.observe(section.current!);
+
+    const fade = 0.035;
+    const apply = (p: number) => {
+        state.current.frame = Math.min(count - 1, Math.round(p * (count - 1)));
+        request();
+        captions.forEach((c, i) => {
+          const el = capRefs.current[i];
+          if (!el) return;
+          const inT = c.from <= 0 ? 1 : Math.min(1, Math.max(0, (p - c.from) / fade));
+          const outT = c.to >= 1 ? 1 : Math.min(1, Math.max(0, (c.to - p) / fade));
+          const o = Math.min(inT, outT);
+          el.style.opacity = String(o);
+          el.style.transform = `translateY(${(1 - inT) * 40 - (1 - outT) * 40}px)`;
+          el.style.pointerEvents = o > 0.5 ? "auto" : "none";
+        });
+        if (counter.current) counter.current.textContent = String(state.current.frame + 1).padStart(3, "0");
+        if (bar.current) bar.current.style.transform = `scaleY(${p})`;
+        onProgress?.(p);
+    };
+    const st = ScrollTrigger.create({
+      trigger: section.current,
+      start: "top top",
+      end: "bottom bottom",
+      onUpdate: (self) => apply(self.progress),
+      onRefresh: (self) => apply(self.progress),
+    });
+    apply(st.progress);
+    window.addEventListener("resize", request);
+    return () => {
+      st.kill();
+      io.disconnect();
+      window.removeEventListener("resize", request);
+      cancelAnimationFrame(raf);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [name]);
+
+  return (
+    <section id={id} ref={section} className="relative bg-black" style={{ height: `${length * 100}vh` }}>
+      <div className="sticky top-0 h-screen w-full overflow-hidden">
+        <canvas ref={canvas} className="absolute inset-0 h-full w-full" />
+        {overlay}
+        {captions.map((c, i) => (
+          <div
+            key={i}
+            ref={(el) => {
+              capRefs.current[i] = el;
+            }}
+            className={`absolute opacity-0 will-change-transform ${c.className ?? "bottom-[12%] left-[6%] max-w-xl"}`}
+          >
+            {c.content}
+          </div>
+        ))}
+        {hud && (
+          <div className="pointer-events-none absolute right-[3%] top-1/2 hidden -translate-y-1/2 flex-col items-center gap-4 font-mono text-[11px] text-white/60 md:flex">
+            <span ref={counter}>001</span>
+            <div className="relative h-40 w-px bg-white/15">
+              <div ref={bar} className="absolute inset-0 origin-top scale-y-0 bg-flame" />
+            </div>
+            <span>{String(count).padStart(3, "0")}</span>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
