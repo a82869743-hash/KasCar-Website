@@ -208,32 +208,3 @@ export default function Loader({ onDone }: { onDone: () => void }) {
   );
 }
 
-/** Returning visitors: a one-second KASCAR flash instead of the full intro. */
-export function QuickLoader({ onDone }: { onDone: () => void }) {
-  const root = useRef<HTMLDivElement>(null);
-  useLayoutEffect(() => {
-    const q = gsap.utils.selector(root);
-    const ctx = gsap.context(() => {
-      gsap.set(q(".brand-letter"), { yPercent: 115 });
-      gsap
-        .timeline({ onComplete: onDone })
-        .to(q(".brand-letter"), { yPercent: 0, duration: 0.5, stagger: 0.04, ease: "power4.out" })
-        .to(root.current, { clipPath: "inset(0% 0% 100% 0%)", duration: 0.7, ease: "power4.inOut" }, 0.65);
-    }, root);
-    // start fetching the first frames meanwhile
-    criticalAssets().slice(0, 12).forEach((u) => loadImage(u));
-    return () => ctx.revert();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-  return (
-    <div ref={root} className="fixed inset-0 z-[200] grid place-items-center bg-black" style={{ clipPath: "inset(0% 0% 0% 0%)" }} aria-label="Loading" role="status">
-      <div className="flex font-display text-[22vw] leading-none md:text-[14vw]">
-        {BRAND.split("").map((l, i) => (
-          <span key={i} className="inline-block overflow-hidden">
-            <span className={`brand-letter inline-block ${i < 3 ? "text-white" : "text-flame"}`}>{l}</span>
-          </span>
-        ))}
-      </div>
-    </div>
-  );
-}

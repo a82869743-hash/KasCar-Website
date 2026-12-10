@@ -29,7 +29,7 @@ swap them for your latest posts.
 
 | Section | File | Asset |
 |---|---|---|
-| Loader — full intro on the first visit, a 1s logo flash after that | `Loader.tsx` | car + wheel cutouts |
+| Loader — 0→100 counter, DETAILING → KASCAR reveal, car drives off (every visit) | `Loader.tsx` | car + wheel cutouts |
 | Hero — KASCAR wordmark, trust line | `Hero.tsx` | `B1` |
 | The detail — jet wash → foam → rinse → polish → gloss (two videos) | `Story.tsx` | `V2` + `V1` frames |
 | Services — each card opens WhatsApp | `Services.tsx` | photos |
