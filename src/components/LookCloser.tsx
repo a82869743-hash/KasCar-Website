@@ -26,7 +26,7 @@ export default function LookCloser() {
   }, []);
 
   return (
-    <section ref={root} className="relative flex min-h-[110vh] items-center justify-center overflow-hidden bg-black">
+    <section ref={root} className="relative flex min-h-screen items-center justify-center overflow-hidden bg-black py-24">
       <video
         ref={video}
         src="/video/V3-water-drop.mp4"
@@ -39,7 +39,7 @@ export default function LookCloser() {
       />
       <div className="absolute inset-0 bg-black/45" />
       {/* fade into the next section */}
-      <div className="absolute inset-x-0 bottom-0 h-[35%] bg-gradient-to-t from-black to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-black to-transparent" />
       <div className="relative px-[5vw] text-center">
         <p data-reveal className="mb-5 font-mono text-xs uppercase tracking-[0.3em] text-flame">Why the shine lasts · Ceramic coating</p>
         <h2 className="lc-title font-display text-[22vw] uppercase leading-[0.8] md:text-[14vw]">
