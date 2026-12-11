@@ -22,8 +22,8 @@ export default function Hero({ ready = true }: { ready?: boolean }) {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         ".hero-bg",
-        { scale: 1.25, yPercent: -6 },
-        { scale: 1.02, yPercent: 6, ease: "none", scrollTrigger: { trigger: root.current, start: "top bottom", end: "bottom top", scrub: true } },
+        { scale: 1.04, yPercent: -3 },
+        { scale: 1, yPercent: 3, ease: "none", scrollTrigger: { trigger: root.current, start: "top bottom", end: "bottom top", scrub: true } },
       );
     }, root);
     return () => ctx.revert();
