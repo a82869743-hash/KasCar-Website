@@ -20,7 +20,7 @@ const spot = (e: MouseEvent<HTMLElement>) => {
 
 export default function Services() {
   return (
-    <section id="services" className="hex-bg relative bg-black px-[5vw] py-32">
+    <section id="services" className="hex-bg relative bg-black px-[5vw] py-20 md:py-28">
       <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
         <div>
           <Kicker>What we do</Kicker>

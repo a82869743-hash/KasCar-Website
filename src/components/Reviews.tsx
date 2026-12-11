@@ -19,7 +19,7 @@ export default function Reviews() {
   const half = Math.ceil(reviews.length / 2);
   const rows = [reviews.slice(0, half), reviews.slice(half)];
   return (
-    <section id="reviews" className="relative overflow-hidden bg-black py-32">
+    <section id="reviews" className="relative overflow-hidden bg-black pb-12 pt-20 md:pb-16 md:pt-28">
       <div className="flex flex-col justify-between gap-8 px-[5vw] md:flex-row md:items-end">
         <div>
           <Kicker>Reviews</Kicker>

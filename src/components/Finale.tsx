@@ -93,7 +93,7 @@ export default function Finale() {
         ]}
       />
 
-      <section id="book" className="relative overflow-hidden px-[5vw] py-32">
+      <section id="book" className="relative overflow-hidden px-[5vw] py-20 md:py-28">
         <img src="/img/B6-golden-hour.webp" alt="" className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
         <div className="absolute inset-0 bg-gradient-to-r from-black via-black/85 to-black/40" />
         <div className="relative grid items-center gap-14 lg:grid-cols-2">

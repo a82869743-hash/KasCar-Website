@@ -22,7 +22,10 @@ export default function Hero() {
     <section id="hero" ref={root} className="grain relative isolate flex min-h-[100svh] items-end overflow-hidden bg-black pb-28 pt-32 md:pb-[8vh]">
       {/* photo fills the top ~3/4 so the car ends above the centred text */}
       <div className="absolute inset-x-0 top-0 h-[72%] overflow-hidden md:h-[76%]">
-        <img src="/img/B1-studio-clean.webp" alt="Black hypercar in the KasCar studio under orange hexagon lights" className="hero-bg absolute inset-0 h-full w-full object-cover object-[center_75%]" />
+        {/* keep the laptop framing on wide screens: fixed proportion, centred, edges fade to black */}
+        <div className="absolute inset-0 md:inset-auto md:inset-y-0 md:left-1/2 md:aspect-[2.1/1] md:max-w-full md:-translate-x-1/2 md:[mask-image:linear-gradient(90deg,transparent,black_6%,black_94%,transparent)]">
+          <img src="/img/B1-studio-clean.webp" alt="Black hypercar in the KasCar studio under orange hexagon lights" className="hero-bg absolute inset-0 h-full w-full object-cover object-[center_75%]" />
+        </div>
         <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black to-transparent" />
       </div>
       <div className="absolute inset-0 -z-10 bg-black" />

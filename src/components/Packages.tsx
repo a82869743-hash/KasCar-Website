@@ -53,7 +53,7 @@ export default function Packages() {
     `rounded-full px-5 py-2.5 font-mono text-[11px] uppercase tracking-[0.2em] transition-colors ${on ? "bg-flame text-black" : "text-white/60 hover:text-white"}`;
 
   return (
-    <section id="packages" className="relative bg-black px-[5vw] py-32">
+    <section id="packages" className="relative bg-black px-[5vw] pb-20 pt-12 md:pb-28 md:pt-16">
       <div className="text-center">
         <Kicker>Packages</Kicker>
         <Title className="mt-3 text-[13vw] md:text-[7vw]" lines={[<>Pick your <span className="text-flame">level of shine.</span></>]} />

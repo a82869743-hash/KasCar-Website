@@ -12,7 +12,7 @@ const IG = ["/img/B4-macro.webp", "/img/B3-lime.webp", "/img/C3-polish.webp", "/
 /** Directions, hours and socials. */
 export default function Visit() {
   return (
-    <section id="visit" className="relative bg-coal px-[5vw] py-32">
+    <section id="visit" className="relative bg-coal px-[5vw] py-20 md:py-28">
       <Kicker>Visit the studio</Kicker>
       <Title className="mt-3 text-[13vw] md:text-[7vw]" lines={["Find us.", <span className="text-flame">Follow us.</span>]} />
 

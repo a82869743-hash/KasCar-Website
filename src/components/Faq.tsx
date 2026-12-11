@@ -6,7 +6,7 @@ import { faqs, waLink } from "../config/site";
 export default function Faq() {
   const [open, setOpen] = useState(0);
   return (
-    <section id="faq" className="relative bg-black px-[5vw] py-32">
+    <section id="faq" className="relative bg-black px-[5vw] py-20 md:py-28">
       <div className="grid gap-14 lg:grid-cols-[0.8fr_1.2fr]">
         <div>
           <Kicker>FAQ</Kicker>
