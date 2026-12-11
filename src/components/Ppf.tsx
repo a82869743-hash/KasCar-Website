@@ -186,6 +186,8 @@ export default function Ppf() {
       </ScrollSequence>
 
       <section ref={hand} className="relative grid min-h-screen items-center overflow-hidden bg-black md:grid-cols-2">
+        {/* soft join with the colour picker above */}
+        <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-40 bg-gradient-to-b from-black to-transparent" />
         <div className="relative h-[60vh] overflow-hidden md:h-full">
           <img src="/img/B5-ppf-hand.webp" alt="Gloved hand squeegeeing orange paint protection film onto a headlight" className="hand-img absolute inset-0 h-full w-full object-cover" loading="lazy" />
           <div className="absolute inset-0 bg-gradient-to-t from-black to-transparent md:bg-gradient-to-r md:from-transparent md:to-black" />

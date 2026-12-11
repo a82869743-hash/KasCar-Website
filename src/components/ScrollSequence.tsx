@@ -53,47 +53,65 @@ export default function ScrollSequence({ id, name, segments, length = 4, caption
   });
   const count = urls.length;
   const key = urls[0] + count;
-  const state = useRef({ frame: 0, drawn: -1 });
+  const state = useRef({ frame: 0, target: 0, pos: 0, drawn: -1 });
 
   useEffect(() => {
     const cvs = canvas.current!;
     const ctx = cvs.getContext("2d")!;
     let raf = 0;
 
+    // nearest loaded frame to i (either side)
+    const nearest = (i: number) => {
+      let img = cached(urls[i]);
+      for (let d = 1; !img && d < count; d++) img = (i - d >= 0 && cached(urls[i - d])) || (i + d < count && cached(urls[i + d])) || undefined;
+      return img;
+    };
+
     const draw = () => {
       raf = 0;
-      // nearest loaded frame on either side of the target
-      const t = state.current.frame;
-      let f = t;
-      let img = cached(urls[t]);
-      for (let d = 1; !img && d < count; d++) {
-        if (t - d >= 0 && (img = cached(urls[t - d]))) f = t - d;
-        else if (t + d < count && (img = cached(urls[t + d]))) f = t + d;
+      const st8 = state.current;
+      // ease toward the scroll position, like a scrub, so frames glide instead of jumping
+      const diff = st8.target - st8.pos;
+      st8.pos = Math.abs(diff) < 0.02 ? st8.target : st8.pos + diff * 0.22;
+      const i0 = Math.floor(st8.pos);
+      const frac = st8.pos - i0;
+      const img = nearest(i0);
+      if (img?.naturalWidth) {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = cvs.clientWidth, h = cvs.clientHeight;
+        if (cvs.width !== Math.round(w * dpr) || cvs.height !== Math.round(h * dpr)) {
+          cvs.width = Math.round(w * dpr);
+          cvs.height = Math.round(h * dpr);
+          st8.drawn = -1;
+        }
+        if (st8.drawn !== st8.pos) {
+          st8.drawn = st8.pos;
+          // portrait screens: fit the whole frame; landscape: fill
+          const cr = w / h;
+          const scale = cr < 1 ? Math.min(w / img.naturalWidth, (h * 0.62) / img.naturalHeight) : Math.max(w / img.naturalWidth, h / img.naturalHeight);
+          const dw = img.naturalWidth * scale, dh = img.naturalHeight * scale;
+          const x = (w - dw) / 2, y = (h - dh) / 2 - (cr < 1 ? h * 0.04 : 0);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.globalAlpha = 1;
+          ctx.fillStyle = "#000";
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, x, y, dw, dh);
+          // blend in the next frame for in-between positions
+          const next = frac > 0.02 && i0 + 1 < count ? cached(urls[i0 + 1]) : undefined;
+          if (next?.naturalWidth) {
+            ctx.globalAlpha = frac;
+            ctx.drawImage(next, x, y, dw, dh);
+            ctx.globalAlpha = 1;
+          }
+          // dip to black around a cut between two videos
+          const near = cuts.reduce((m, c) => Math.min(m, Math.abs(st8.pos - c + 0.5)), Infinity);
+          if (near < 4) {
+            ctx.fillStyle = `rgba(0,0,0,${(1 - near / 4) * 0.95})`;
+            ctx.fillRect(0, 0, w, h);
+          }
+        }
       }
-      if (!img || !img.naturalWidth) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const w = cvs.clientWidth, h = cvs.clientHeight;
-      if (cvs.width !== Math.round(w * dpr) || cvs.height !== Math.round(h * dpr)) {
-        cvs.width = Math.round(w * dpr);
-        cvs.height = Math.round(h * dpr);
-        state.current.drawn = -1;
-      }
-      if (state.current.drawn === t * 10000 + f) return;
-      state.current.drawn = t * 10000 + f;
-      // portrait screens: fit the whole frame; landscape: fill
-      const cr = w / h;
-      const scale = cr < 1 ? Math.min(w / img.naturalWidth, (h * 0.62) / img.naturalHeight) : Math.max(w / img.naturalWidth, h / img.naturalHeight);
-      const dw = img.naturalWidth * scale, dh = img.naturalHeight * scale;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.fillStyle = "#000";
-      ctx.fillRect(0, 0, w, h);
-      ctx.drawImage(img, (w - dw) / 2, (h - dh) / 2 - (cr < 1 ? h * 0.04 : 0), dw, dh);
-      // dip to black around a cut between two videos
-      const near = cuts.reduce((m, c) => Math.min(m, Math.abs(t - c + 0.5)), Infinity);
-      if (near < 4) {
-        ctx.fillStyle = `rgba(0,0,0,${(1 - near / 4) * 0.95})`;
-        ctx.fillRect(0, 0, w, h);
-      }
+      if (st8.pos !== st8.target) request();
     };
     const request = () => {
       if (!raf) raf = requestAnimationFrame(draw);
@@ -111,7 +129,7 @@ export default function ScrollSequence({ id, name, segments, length = 4, caption
         const seen = new Set([0]);
         for (const step of [8, 4, 2, 1])
           for (let i = 0; i < count; i += step) if (!seen.has(i)) (seen.add(i), order.push(i));
-        order.forEach((i) => loadImage(urls[i]).then(() => (state.current.drawn = -1, request())));
+        order.forEach((i) => loadImage(urls[i]).then(() => ((state.current.drawn = -1), request())));
       },
       { rootMargin: "500% 0px" },
     );
@@ -119,7 +137,8 @@ export default function ScrollSequence({ id, name, segments, length = 4, caption
 
     const fade = 0.035;
     const apply = (p: number) => {
-        state.current.frame = Math.min(count - 1, Math.round(p * (count - 1)));
+        state.current.target = p * (count - 1);
+        state.current.frame = Math.min(count - 1, Math.round(state.current.target));
         request();
         captions.forEach((c, i) => {
           const el = capRefs.current[i];
