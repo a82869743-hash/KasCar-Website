@@ -48,7 +48,7 @@ export default function App() {
       <main>
         <div id="top" />
         {/* excite → show → prove → price → book */}
-        <Hero />
+        <Hero ready={ready} />
         <Story />
         <Services />
         <BeforeAfter />

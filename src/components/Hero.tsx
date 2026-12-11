@@ -4,8 +4,19 @@ import { Button } from "./ui";
 import { site, waLink } from "../config/site";
 
 
-export default function Hero() {
+const SMALL_SCREEN = typeof window !== "undefined" && Math.min(innerWidth, innerHeight) < 768 && innerWidth < 1024;
+const REDUCED = typeof window !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+export default function Hero({ ready = true }: { ready?: boolean }) {
   const root = useRef<HTMLElement>(null);
+  const video = useRef<HTMLVideoElement>(null);
+
+  // car drives in, film is laid on — plays once after the loader, then holds on the glossy car
+  useEffect(() => {
+    const v = video.current;
+    if (!ready || !v) return;
+    v.play().catch(() => { v.currentTime = v.duration || 0; });
+  }, [ready]);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -22,7 +33,20 @@ export default function Hero() {
     <section id="hero" ref={root} className="grain relative isolate flex min-h-[100svh] items-end overflow-hidden bg-black pb-28 pt-32 md:pb-[8vh]">
       {/* photo fills the top ~3/4 so the car ends above the centred text */}
       <div className="absolute inset-x-0 top-0 h-[72%] overflow-hidden md:h-[76%]">
-        <img src="/img/B1-studio-clean.webp" alt="Black hypercar in the KasCar studio under orange hexagon lights" className="hero-bg absolute inset-0 h-full w-full object-cover object-[center_75%]" />
+        {REDUCED ? (
+          <img src="/video/hero-ppf-end.webp" alt="Black hypercar with fresh paint protection film in the KasCar studio" className="hero-bg absolute inset-0 h-full w-full object-cover object-[center_75%]" />
+        ) : (
+          <video
+            ref={video}
+            className="hero-bg absolute inset-0 h-full w-full object-cover object-[center_75%]"
+            src={SMALL_SCREEN ? "/video/hero-ppf-sm.mp4" : "/video/hero-ppf.mp4"}
+            poster="/video/hero-ppf-start.webp"
+            muted
+            playsInline
+            preload="auto"
+            aria-label="Black hypercar drives into the KasCar studio and gets paint protection film applied"
+          />
+        )}
         <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black to-transparent" />
       </div>
       <div className="absolute inset-0 -z-10 bg-black" />
