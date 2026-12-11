@@ -72,10 +72,11 @@ export default function ScrollSequence({ id, name, segments, length = 4, caption
       const st8 = state.current;
       // ease toward the scroll position, like a scrub, so frames glide instead of jumping
       const diff = st8.target - st8.pos;
-      st8.pos = Math.abs(diff) < 0.02 ? st8.target : st8.pos + diff * 0.22;
-      const i0 = Math.floor(st8.pos);
-      const frac = st8.pos - i0;
-      const img = nearest(i0);
+      const settled = Math.abs(diff) < 0.02;
+      st8.pos = settled ? st8.target : st8.pos + diff * 0.22;
+      // always draw one whole frame (no blending = no ghosting/blur)
+      const show = Math.round(st8.pos);
+      const img = nearest(show);
       if (img?.naturalWidth) {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
         const w = cvs.clientWidth, h = cvs.clientHeight;
@@ -84,8 +85,8 @@ export default function ScrollSequence({ id, name, segments, length = 4, caption
           cvs.height = Math.round(h * dpr);
           st8.drawn = -1;
         }
-        if (st8.drawn !== st8.pos) {
-          st8.drawn = st8.pos;
+        if (st8.drawn !== show) {
+          st8.drawn = show;
           // portrait screens: fit the whole frame; landscape: fill
           const cr = w / h;
           const scale = cr < 1 ? Math.min(w / img.naturalWidth, (h * 0.62) / img.naturalHeight) : Math.max(w / img.naturalWidth, h / img.naturalHeight);
@@ -95,16 +96,11 @@ export default function ScrollSequence({ id, name, segments, length = 4, caption
           ctx.globalAlpha = 1;
           ctx.fillStyle = "#000";
           ctx.fillRect(0, 0, w, h);
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = "high";
           ctx.drawImage(img, x, y, dw, dh);
-          // blend in the next frame for in-between positions
-          const next = frac > 0.02 && i0 + 1 < count ? cached(urls[i0 + 1]) : undefined;
-          if (next?.naturalWidth) {
-            ctx.globalAlpha = frac;
-            ctx.drawImage(next, x, y, dw, dh);
-            ctx.globalAlpha = 1;
-          }
           // dip to black around a cut between two videos
-          const near = cuts.reduce((m, c) => Math.min(m, Math.abs(st8.pos - c + 0.5)), Infinity);
+          const near = cuts.reduce((m, c) => Math.min(m, Math.abs(show - c + 0.5)), Infinity);
           if (near < 4) {
             ctx.fillStyle = `rgba(0,0,0,${(1 - near / 4) * 0.95})`;
             ctx.fillRect(0, 0, w, h);

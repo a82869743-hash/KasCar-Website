@@ -19,11 +19,11 @@ LOGO="delogo=x=1128:y=568:w=64:h=64"
 seq() { # name fps
   local src=assets/video/$1.mp4 dir=$OUT/seq/$1
   rm -rf "$dir"; mkdir -p "$dir"
-  ffmpeg -v error -y -i "$src" -vf "$LOGO,fps=$2,scale=1280:-2" -c:v libwebp -quality 68 -f image2 "$dir/%03d.webp"
+  ffmpeg -v error -y -i "$src" -vf "$LOGO,fps=$2,scale=1280:-2:flags=lanczos,unsharp=5:5:0.6" -c:v libwebp -quality 85 -f image2 "$dir/%03d.webp"
   # lighter set for phones
   local sm=$OUT/seq-sm/$1
   rm -rf "$sm"; mkdir -p "$sm"
-  ffmpeg -v error -y -i "$src" -vf "$LOGO,fps=$2,scale=720:-2" -c:v libwebp -quality 62 -f image2 "$sm/%03d.webp"
+  ffmpeg -v error -y -i "$src" -vf "$LOGO,fps=$2,scale=720:-2:flags=lanczos,unsharp=5:5:0.5" -c:v libwebp -quality 76 -f image2 "$sm/%03d.webp"
   echo "$1: $(ls "$dir" | wc -l) frames"
 }
 seq V1-detail-story 12
