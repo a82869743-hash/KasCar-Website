@@ -6,9 +6,11 @@ import { site, waLink } from "../config/site";
 export const PAGES = [
   ["/", "Home"],
   ["/services", "Services"],
+  ["/customize", "Customise"],
   ["/gallery", "Gallery"],
   ["/about", "About"],
   ["/franchise", "Franchise"],
+  ["/blog", "Blog"],
   ["/contact", "Contact"],
 ] as const;
 

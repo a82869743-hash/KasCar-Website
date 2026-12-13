@@ -12,6 +12,9 @@ const About = lazy(() => import("./pages/About"));
 const Franchise = lazy(() => import("./pages/Franchise"));
 const Contact = lazy(() => import("./pages/Contact"));
 const NotFound = lazy(() => import("./pages/NotFound"));
+const CustomizePage = lazy(() => import("./pages/CustomizePage"));
+const BlogPage = lazy(() => import("./pages/BlogPage"));
+const BlogPost = lazy(() => import("./pages/BlogPost"));
 import { initSmoothScroll, ScrollTrigger } from "./lib/smooth";
 import { useReveals } from "./lib/useReveals";
 import { markSiteReady } from "./lib/frames";
@@ -67,6 +70,9 @@ export default function App() {
           <Route path="/gallery" element={<><Gallery /><Reveals ready={ready} path={pathname} /></>} />
           <Route path="/about" element={<><About /><Reveals ready={ready} path={pathname} /></>} />
           <Route path="/franchise" element={<><Franchise /><Reveals ready={ready} path={pathname} /></>} />
+          <Route path="/customize" element={<><CustomizePage /><Reveals ready={ready} path={pathname} /></>} />
+          <Route path="/blog" element={<><BlogPage /><Reveals ready={ready} path={pathname} /></>} />
+          <Route path="/blog/:slug" element={<><BlogPost /><Reveals ready={ready} path={pathname} /></>} />
           <Route path="/contact" element={<><Contact /><Reveals ready={ready} path={pathname} /></>} />
           <Route path="*" element={<><NotFound /><Reveals ready={ready} path={pathname} /></>} />
         </Routes>
