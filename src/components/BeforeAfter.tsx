@@ -60,16 +60,16 @@ export default function BeforeAfter() {
         onPointerUp={() => (dragging.current = false)}
         onPointerCancel={() => (dragging.current = false)}
       >
-        {/* both photos share one zoom so they stay lined up */}
-        <div className="sw-zoom absolute inset-0 origin-[50%_42%] will-change-transform">
-          <img src="/img/A6-swirls.webp" alt="Black paint full of swirl marks before correction" className="absolute inset-0 h-full w-full object-cover object-[50%_40%]" draggable={false} />
-          <img
-            src="/img/A7-ceramic.webp"
-            alt="The same paint after machine polishing and ceramic coating"
-            className="absolute inset-0 h-full w-full object-cover object-[50%_40%]"
-            style={{ clipPath: `inset(0 ${(1 - split) * 100}% 0 0)` }}
-            draggable={false}
-          />
+        {/* each photo has the same zoom; the cut is made in screen space so it sits exactly on the line */}
+        <div className="absolute inset-0 overflow-hidden">
+          <div className="sw-zoom absolute inset-0 origin-[50%_42%] will-change-transform">
+            <img src="/img/A6-swirls.webp" alt="Black paint full of swirl marks before correction" className="absolute inset-0 h-full w-full object-cover object-[50%_40%]" draggable={false} />
+          </div>
+        </div>
+        <div className="absolute inset-0 overflow-hidden" style={{ clipPath: `inset(0 ${(1 - split) * 100}% 0 0)` }}>
+          <div className="sw-zoom absolute inset-0 origin-[50%_42%] will-change-transform">
+            <img src="/img/A7-ceramic.webp" alt="The same paint after machine polishing and ceramic coating" className="absolute inset-0 h-full w-full object-cover object-[50%_40%]" draggable={false} />
+          </div>
         </div>
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_40%,rgba(0,0,0,.75))]" />
         <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black to-transparent" />
@@ -81,6 +81,12 @@ export default function BeforeAfter() {
             <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8">
               <path d="M9 6l-6 6 6 6M15 6l6 6-6 6" />
             </svg>
+          </span>
+          <span className="absolute right-4 top-[40%] mt-4 whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.3em] text-flame" style={{ opacity: split > 0.12 ? 1 : 0 }}>
+            After
+          </span>
+          <span className="absolute left-4 top-[40%] mt-4 whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.3em] text-white/70" style={{ opacity: split < 0.88 ? 1 : 0 }}>
+            Before
           </span>
         </div>
       </div>
