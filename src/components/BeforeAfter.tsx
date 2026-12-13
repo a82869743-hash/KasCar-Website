@@ -82,10 +82,10 @@ export default function BeforeAfter() {
               <path d="M9 6l-6 6 6 6M15 6l6 6-6 6" />
             </svg>
           </span>
-          <span className="absolute right-4 top-[40%] mt-4 whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.3em] text-flame" style={{ opacity: split > 0.12 ? 1 : 0 }}>
+          <span className="absolute right-9 top-[40%] mt-[17px] whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.3em] text-flame" style={{ opacity: split > 0.12 ? 1 : 0 }}>
             After
           </span>
-          <span className="absolute left-4 top-[40%] mt-4 whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.3em] text-white/70" style={{ opacity: split < 0.88 ? 1 : 0 }}>
+          <span className="absolute left-9 top-[40%] mt-[17px] whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.3em] text-white/70" style={{ opacity: split < 0.88 ? 1 : 0 }}>
             Before
           </span>
         </div>
