@@ -11,7 +11,7 @@ export default function ServicesPage() {
         kicker="Services"
         title={["Everything your", <span className="text-flame">car needs.</span>]}
         sub={`${services.length} services under one roof in Vadodara — from a premium wash to PPF, wraps and full customisation. Tap any service to see the complete process.`}
-        img="/img/gallery/g06.webp"
+        img="/img/B1-studio-clean.webp"
       />
       <section className="hex-bg bg-black px-[5vw] py-20 md:py-28">
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">

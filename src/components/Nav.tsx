@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { gsap, getLenis } from "../lib/smooth";
+import { warmPage } from "../lib/routes";
 import { site, waLink } from "../config/site";
 
 export const PAGES = [
@@ -60,11 +61,14 @@ export default function Nav({ visible }: { visible: boolean }) {
         <Link to="/" onClick={() => setOpen(false)} aria-label="KasCar home" className="relative z-[60]">
           <img src="/logo.svg" alt="KasCar" className="h-8 w-auto md:h-10" />
         </Link>
-        <nav className="hidden items-center gap-7 lg:flex" aria-label="Main">
-          {PAGES.slice(1).map(([to, label]) => (
+        <nav className="hidden items-center gap-5 lg:flex xl:gap-7" aria-label="Main">
+          {PAGES.map(([to, label]) => (
             <NavLink
               key={to}
               to={to}
+              end={to === "/"}
+              onMouseEnter={() => warmPage(to)}
+              onFocus={() => warmPage(to)}
               className={({ isActive }) => `font-mono text-xs uppercase tracking-[0.2em] transition-colors hover:text-flame ${isActive ? "text-flame" : "text-white/75"}`}
             >
               {label}

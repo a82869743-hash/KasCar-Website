@@ -97,7 +97,7 @@ export default function ServiceDetail() {
 
       {/* CTA */}
       <section className="relative overflow-hidden px-[5vw] py-20 md:py-28">
-        <img src="/img/gallery/g05.webp" alt="" className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
+        <img src="/img/B1-studio-clean.webp" alt="" className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
         <div className="absolute inset-0 bg-gradient-to-r from-black via-black/85 to-black/50" />
         <div className="relative max-w-2xl">
           <Kicker>Book {s.title}</Kicker>

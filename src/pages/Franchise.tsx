@@ -63,7 +63,7 @@ export default function Franchise() {
         kicker="Franchise"
         title={["Own a", <span className="text-flame">KasCar studio.</span>]}
         sub="Bring the KasCar experience to your city. Partner with us and open a premium car care studio backed by our brand, training and process."
-        img="/img/gallery/g12.webp"
+        img="/img/build/paint-chrome.webp"
       >
         <div data-reveal className="mt-8"><Button to="franchise-form">Enquire now</Button></div>
       </PageHero>
@@ -116,7 +116,7 @@ export default function Franchise() {
       </section>
 
       <section id="franchise-form" className="relative overflow-hidden px-[5vw] py-20 md:py-28">
-        <img src="/img/gallery/g05.webp" alt="" className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
+        <img src="/video/hero-ppf-end.webp" alt="" className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
         <div className="absolute inset-0 bg-gradient-to-r from-black via-black/90 to-black/60" />
         <div className="relative grid items-center gap-14 lg:grid-cols-2">
           <div>

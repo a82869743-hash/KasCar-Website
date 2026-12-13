@@ -17,7 +17,7 @@ export default function Contact() {
         kicker="Contact"
         title={["Let's talk", <span className="text-flame">cars.</span>]}
         sub="Call, WhatsApp or drop by the studio on Gotri – Vasna Road. Pick & drop available."
-        img="/img/gallery/g13.webp"
+        img="/img/build/paint-red.webp"
       >
         <div data-reveal className="mt-8 flex flex-wrap gap-3">
           <Button href={waLink("Hi KasCar! I'd like to book a service.")}>WhatsApp us</Button>

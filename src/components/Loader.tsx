@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from "react";
 import { gsap } from "../lib/smooth";
 import { SEQUENCES, frameUrl, loadImage } from "../lib/frames";
+import { pageAssets } from "../lib/routes";
 
 // Wheel centres measured on car-cutout.webp (percent of width / height).
 const WHEELS = [
@@ -14,7 +15,16 @@ const BRAND = "KASCAR";
 
 /** Assets the first screens need, so the site is ready when the loader leaves. */
 function criticalAssets() {
-  const urls = ["/img/car-cutout.webp", "/img/wheel-cutout.webp", "/video/hero-ppf-start.webp"];
+  const urls = ["/img/car-cutout.webp", "/img/wheel-cutout.webp"];
+  // opened straight on an inner page: get that page's code and hero instead of the home film
+  const path = window.location.pathname;
+  if (path !== "/") {
+    const { chunk, hero } = pageAssets(path);
+    chunk?.();
+    if (hero) urls.push(hero);
+    return urls;
+  }
+  urls.push("/video/hero-ppf-start.webp");
   // a light skeleton of the wash video (every 8th frame); the rest streams in while you scroll
   for (let i = 0; i < SEQUENCES["V2-wash-spray"]; i += 8) urls.push(frameUrl("V2-wash-spray", i));
   return urls;

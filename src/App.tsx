@@ -5,16 +5,18 @@ import Nav from "./components/Nav";
 import Footer from "./components/Footer";
 import { ContactDock, ProgressLine } from "./components/Chrome";
 import Home from "./pages/Home";
-const ServicesPage = lazy(() => import("./pages/ServicesPage"));
-const ServiceDetail = lazy(() => import("./pages/ServiceDetail"));
-const Gallery = lazy(() => import("./pages/Gallery"));
-const About = lazy(() => import("./pages/About"));
-const Franchise = lazy(() => import("./pages/Franchise"));
-const Contact = lazy(() => import("./pages/Contact"));
-const NotFound = lazy(() => import("./pages/NotFound"));
-const CustomizePage = lazy(() => import("./pages/CustomizePage"));
-const BlogPage = lazy(() => import("./pages/BlogPage"));
-const BlogPost = lazy(() => import("./pages/BlogPost"));
+import { pageImports, warmPage } from "./lib/routes";
+import { PAGES } from "./components/Nav";
+const ServicesPage = lazy(pageImports.services);
+const ServiceDetail = lazy(pageImports.service);
+const Gallery = lazy(pageImports.gallery);
+const About = lazy(pageImports.about);
+const Franchise = lazy(pageImports.franchise);
+const Contact = lazy(pageImports.contact);
+const NotFound = lazy(pageImports.notFound);
+const CustomizePage = lazy(pageImports.customize);
+const BlogPage = lazy(pageImports.blog);
+const BlogPost = lazy(pageImports.post);
 import { initSmoothScroll, ScrollTrigger } from "./lib/smooth";
 import { useReveals } from "./lib/useReveals";
 import { markSiteReady } from "./lib/frames";
@@ -43,6 +45,12 @@ export default function App() {
     lenis.scrollTo(0, { immediate: true, force: true });
     lenis.start();
     ScrollTrigger.refresh();
+    // once the first page is up, quietly fetch the other pages (code + hero) so clicks open instantly
+    const slow = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+    if (slow) return;
+    const idle = (window as Window & { requestIdleCallback?: (f: () => void) => number }).requestIdleCallback ?? ((f: () => void) => window.setTimeout(f, 1500));
+    const t = window.setTimeout(() => idle(() => PAGES.forEach(([to]) => warmPage(to))), 2500);
+    return () => window.clearTimeout(t);
   }, [ready]);
 
   // new page: start at the top and re-measure scroll animations

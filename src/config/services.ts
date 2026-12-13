@@ -94,7 +94,7 @@ export const services: Service[] = [
     slug: "heat-control-film",
     title: "Heat Control Film",
     short: "High-performance window film that keeps the cabin cooler and blocks UV.",
-    img: "/img/gallery/g11.webp",
+    img: "/img/build/paint-black.webp",
     intro:
       "Heat control film is applied to the inside of your windows to cut heat and harmful UV rays. The cabin stays cooler, the AC works less, and your interiors don't fade in the sun.",
     benefits: ["Cooler cabin", "UV protection for you and the interior", "Less glare", "Less load on the AC"],
@@ -128,7 +128,7 @@ export const services: Service[] = [
     slug: "premium-car-wash",
     title: "Premium Car Wash",
     short: "A careful foam wash in our dedicated washing bay — safe for your paint.",
-    img: "/img/gallery/g14.webp",
+    img: "/img/C2-wash.webp",
     intro:
       "Not a quick rinse. Our premium wash uses snow foam, safe hand-wash methods and microfiber drying in a dedicated washing bay, so your car gets properly clean without new swirl marks.",
     benefits: ["Swirl-safe hand wash", "Snow foam pre-wash", "Wheels & tyres cleaned", "Interior vacuum & wipe"],
@@ -183,7 +183,7 @@ export const services: Service[] = [
     slug: "denting-painting",
     title: "Denting & Painting",
     short: "Dents, scratches and panel damage repaired and colour-matched.",
-    img: "/img/gallery/g09.webp",
+    img: "/img/build/paint-nardo.webp",
     intro:
       "From small dents and scratches to panel damage, our denting and painting work brings the body back to shape and matches the paint so the repair blends in with the rest of the car.",
     benefits: ["Dents & dings removed", "Scratches repaired", "Accurate colour matching", "Smooth factory-like finish"],
@@ -201,7 +201,7 @@ export const services: Service[] = [
     slug: "accessories",
     title: "Accessories",
     short: "Quality add-ons for comfort, style and protection — fitted right.",
-    img: "/img/gallery/g10.webp",
+    img: "/img/build/wheel-gold.webp",
     intro:
       "From seat covers and mats to lighting, infotainment and protection add-ons, we help you pick quality accessories for your car and fit them neatly.",
     benefits: ["Quality, car-specific products", "Neat professional fitting", "Advice on what suits your car", "Everything done in one place"],
@@ -234,7 +234,7 @@ export const services: Service[] = [
     slug: "modification",
     title: "Modification",
     short: "Styling and performance-look upgrades, planned and fitted properly.",
-    img: "/img/gallery/g02.webp",
+    img: "/img/build/bonnet-carbon.webp",
     intro:
       "Planning to modify your car? From body styling and lighting to wheels and exterior upgrades, we plan the build with you and fit everything neatly so it looks factory-finished.",
     benefits: ["Clean, professional fitment", "Planned as one complete look", "Quality parts", "Detailing after the build"],

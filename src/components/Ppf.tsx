@@ -1,120 +1,99 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { gsap } from "../lib/smooth";
 import ScrollSequence from "./ScrollSequence";
-import { Button, Kicker, Title } from "./ui";
+import { Button, Title } from "./ui";
 import { waLink } from "../config/site";
 
 const COLOURS = [
-  { id: "orange", name: "Gloss Burnt Orange", hex: "#e8650f" },
-  { id: "satin-black", name: "Satin Black", hex: "#1c1c1e" },
-  { id: "nardo", name: "Nardo Grey", hex: "#7d8287" },
-  { id: "white", name: "Pearl White", hex: "#e9e6df" },
-  { id: "blue", name: "Gloss Sky Blue", hex: "#3aa6e8" },
-  { id: "purple", name: "Satin Purple", hex: "#7b2fd0" },
-  { id: "lime", name: "Lime Green", hex: "#9be22a" },
-  { id: "gold", name: "Gold Chrome", hex: "#d4a017" },
+  { id: "orange", name: "Burnt Orange", sub: "Gloss colour PPF", hex: "#e8650f" },
+  { id: "satin-black", name: "Satin Black", sub: "Satin colour PPF", hex: "#1c1c1e" },
+  { id: "nardo", name: "Nardo Grey", sub: "Gloss colour PPF", hex: "#7d8287" },
+  { id: "white", name: "Pearl White", sub: "Gloss colour PPF", hex: "#e9e6df" },
+  { id: "blue", name: "Sky Blue", sub: "Gloss colour PPF", hex: "#3aa6e8" },
+  { id: "purple", name: "Satin Purple", sub: "Satin colour PPF", hex: "#7b2fd0" },
+  { id: "lime", name: "Lime Green", sub: "Gloss colour PPF", hex: "#9be22a" },
+  { id: "gold", name: "Gold Chrome", sub: "Chrome film", hex: "#d4a017" },
 ];
 
-/** Full-screen colour picker: a silky film curtain sweeps down and changes the car. */
+const src = (i: number) => `/img/B3-${COLOURS[i].id}.webp`;
+
+/** "Pick your wrap": colour cards on the left; a line of light sweeps the new film over the car. */
 function ColourPicker() {
   const [active, setActive] = useState(0);
-  const [curtain, setCurtain] = useState(COLOURS[0].hex);
-  const shown = useRef(0);
-  const busy = useRef(false);
-  const queued = useRef<number | null>(null);
-  const root = useRef<HTMLDivElement>(null);
-  const curtainEl = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(0);
-
-  // Only changes when a swatch is clicked. A click during a sweep is queued, not lost.
-  const pick = (i: number) => {
-    if (busy.current) {
-      queued.current = i;
-      setActive(i);
-      return;
-    }
-    if (i === shown.current) return;
-    busy.current = true;
-    setActive(i);
-    setCurtain(COLOURS[i].hex);
-    const tl = gsap.timeline({
-      onComplete: () => {
-        busy.current = false;
-        const next = queued.current;
-        queued.current = null;
-        if (next !== null && next !== shown.current) pick(next);
-      },
-    });
-    tl.fromTo(curtainEl.current, { yPercent: -120 }, { yPercent: 0, duration: 0.5, ease: "power2.in" })
-      .call(() => {
-        shown.current = i;
-        setVisible(i);
-      })
-      .to(curtainEl.current, { yPercent: 120, duration: 0.6, ease: "power2.out" });
-  };
-
-  useLayoutEffect(() => {
-    gsap.set(curtainEl.current, { yPercent: -120 });
-  }, []);
+  const [layers, setLayers] = useState({ under: 0, over: 0, n: 0 });
+  const over = useRef<HTMLImageElement>(null);
+  const line = useRef<HTMLDivElement>(null);
+  const tl = useRef<gsap.core.Timeline | null>(null);
 
   useEffect(() => {
-    // preload all colours so a click swaps instantly behind the curtain
-    COLOURS.forEach((c) => (new Image().src = `/img/B3-${c.id}.webp`));
+    // preload every film so a pick swaps instantly
+    COLOURS.forEach((_, i) => (new Image().src = src(i)));
   }, []);
+
+  // run the sweep after the new image is in the "over" layer
+  useLayoutEffect(() => {
+    if (!layers.n) return;
+    tl.current?.kill();
+    tl.current = gsap
+      .timeline({ onComplete: () => setLayers((l) => ({ ...l, under: l.over })) })
+      .fromTo(over.current, { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)", duration: 1.1, ease: "power2.inOut" }, 0)
+      .fromTo(line.current, { top: "0%", opacity: 1 }, { top: "100%", duration: 1.1, ease: "power2.inOut" }, 0)
+      .to(line.current, { opacity: 0, duration: 0.25 });
+  }, [layers.n]);
+
+  const pick = (i: number) => {
+    if (i === active) return;
+    setActive(i);
+    // whatever is showing now becomes the base, the new film sweeps over it
+    setLayers((l) => ({ under: l.n ? l.over : l.under, over: i, n: l.n + 1 }));
+  };
 
   const c = COLOURS[active];
   return (
-    <div ref={root} className="absolute inset-0 overflow-hidden bg-black">
-      {COLOURS.map((col, i) => (
-        <img
-          key={col.id}
-          src={`/img/B3-${col.id}.webp`}
-          alt={`KasCar hypercar wrapped in ${col.name}`}
-          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ${i === visible ? "opacity-100" : "opacity-0"}`}
-          loading="lazy"
-        />
-      ))}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black via-black/10 to-black/50" />
-
-      {/* the film curtain */}
-      <div ref={curtainEl} className="pointer-events-none absolute inset-x-0 -top-[10%] h-[120%]">
-        <div
-          className="absolute inset-0"
-          style={{
-            background: `repeating-linear-gradient(90deg, ${curtain} 0%, color-mix(in srgb, ${curtain} 55%, white) 3%, ${curtain} 6.5%, color-mix(in srgb, ${curtain} 60%, black) 10%, ${curtain} 13%)`,
-          }}
-        />
-        <svg className="absolute -bottom-[60px] left-0 h-[61px] w-full" viewBox="0 0 1200 60" preserveAspectRatio="none">
-          <path d="M0 0 H1200 V18 C1100 60 1000 2 900 30 C800 58 700 6 600 32 C500 58 400 4 300 30 C200 56 100 8 0 34Z" fill={curtain} />
-        </svg>
-      </div>
-
-      <div className="absolute inset-x-0 bottom-0 z-10 flex flex-col gap-8 px-[5vw] pb-[7vh] [text-shadow:0_2px_30px_rgba(0,0,0,.6)] md:flex-row md:items-end md:justify-between">
-        <div>
-          <h3 className="font-display text-[14vw] uppercase leading-[0.85] md:text-[7vw]">
-            Eight colours.
-            <br />
-            <span className="text-flame">Pick one.</span>
-          </h3>
+    <div className="absolute inset-0 overflow-hidden bg-black">
+      {/* the car */}
+      <div className="absolute inset-x-0 top-[8%] h-[52%] lg:inset-y-0 lg:left-[26%] lg:right-0 lg:top-0 lg:h-auto">
+        <div className="absolute inset-0 [mask-image:linear-gradient(to_right,transparent,#000_14%,#000_92%,transparent)]">
+          <img src={src(layers.under)} alt={`KasCar hypercar wrapped in ${COLOURS[layers.under].name}`} className="absolute inset-0 h-full w-full object-cover" />
+          <img ref={over} src={src(layers.over)} alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover" style={{ clipPath: layers.n ? undefined : "inset(0 0 100% 0)" }} />
+          <div ref={line} className="pointer-events-none absolute inset-x-[6%] h-px opacity-0" style={{ background: "linear-gradient(90deg,transparent,#fff 20%,#fff 80%,transparent)", boxShadow: "0 0 18px 3px rgba(255,255,255,.75), 0 0 60px 14px rgba(255,122,0,.35)" }} />
         </div>
-        <div className="md:text-right">
-          <p className="mb-4 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.25em] text-white/80 md:justify-end">
-            <span className="h-2.5 w-2.5 rounded-full" style={{ background: c.hex }} /> {c.name}
-          </p>
-          <div className="flex flex-wrap gap-3 md:justify-end">
-            {COLOURS.map((col, i) => (
-              <button
-                key={col.id}
-                onClick={() => pick(i)}
-                aria-label={col.name}
-                className={`h-10 w-10 rounded-full border-2 transition-transform hover:scale-110 ${i === active ? "scale-110 border-white" : "border-white/20"}`}
-                style={{ background: `radial-gradient(circle at 30% 30%, color-mix(in srgb, ${col.hex} 55%, white), ${col.hex} 60%)` }}
-              />
-            ))}
-          </div>
-          <Button className="mt-6 [text-shadow:none]" href={waLink(`Hi KasCar! I'd like a quote for ${c.name} colour PPF on my car.`)}>
-            Book {c.name}
-          </Button>
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-1/4 bg-gradient-to-b from-black to-transparent" />
+      </div>
+      <div className="pointer-events-none absolute inset-y-0 left-0 hidden w-[45%] bg-gradient-to-r from-black via-black/80 to-transparent lg:block" />
+
+      {/* title + colour cards */}
+      <div className="absolute inset-x-0 bottom-0 z-10 px-[5vw] pb-[96px] md:pb-[5vh] lg:inset-y-0 lg:right-auto lg:flex lg:w-[400px] lg:flex-col lg:justify-center lg:pb-0 lg:pl-[5vw] lg:pr-0 lg:box-content">
+        <p className="font-mono text-[10px] uppercase tracking-[0.35em] text-flame">Colour PPF · Studio</p>
+        <h3 className="mt-2 font-display text-[14vw] uppercase leading-[0.85] lg:text-[5vw]">
+          Pick your <span className="text-flame">wrap.</span>
+        </h3>
+        <div className="-mx-[5vw] mt-5 flex snap-x gap-2 overflow-x-auto px-[5vw] pb-1 [scrollbar-width:none] lg:mx-0 lg:grid lg:max-h-[52vh] lg:grid-cols-1 lg:gap-1.5 lg:overflow-y-auto lg:px-0">
+          {COLOURS.map((col, i) => (
+            <button
+              key={col.id}
+              onClick={() => pick(i)}
+              aria-label={`Wrap colour: ${col.name}`}
+              aria-pressed={i === active}
+              className={`flex shrink-0 snap-start items-center gap-3 rounded-xl border px-3.5 py-2.5 text-left transition-all duration-300 lg:py-2 ${
+                i === active ? "border-white bg-white text-black" : "border-white/10 bg-black/40 text-white backdrop-blur hover:border-white/35"
+              }`}
+            >
+              <span className="h-5 w-5 shrink-0 rounded-full ring-1 ring-black/20" style={{ background: `radial-gradient(circle at 30% 30%, color-mix(in srgb, ${col.hex} 55%, white), ${col.hex} 60%)` }} />
+              <span>
+                <span className="block whitespace-nowrap text-sm font-semibold leading-tight">{col.name}</span>
+                <span className={`block whitespace-nowrap font-mono text-[9px] uppercase tracking-[0.18em] ${i === active ? "text-black/55" : "text-white/45"}`}>{col.sub}</span>
+              </span>
+            </button>
+          ))}
+        </div>
+        <div className="mt-5 flex flex-wrap items-center gap-4">
+          <Button href={waLink(`Hi KasCar! I'd like a quote for ${c.name} colour PPF on my car.`)}>Book {c.name}</Button>
+          <Link to="/customize" className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/60 transition-colors hover:text-flame">
+            Build the full car →
+          </Link>
         </div>
       </div>
     </div>

@@ -8,7 +8,7 @@ import NotFound from "./NotFound";
 export default function BlogPost() {
   const { slug } = useParams();
   const p = getPost(slug);
-  usePageTitle(p?.title ?? "Blog");
+  usePageTitle(p?.title ?? "Blog", p?.excerpt);
   if (!p) return <NotFound />;
   const more = posts.filter((x) => x.slug !== p.slug).slice(0, 3);
   return (

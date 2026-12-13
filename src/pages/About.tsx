@@ -24,7 +24,7 @@ export default function About() {
         kicker="About KasCar"
         title={["Where automotive", <span className="text-flame">excellence begins.</span>]}
         sub={`${site.legalName} is a premium car care studio in ${site.city} — built for people who care about their cars as much as we do.`}
-        img="/img/gallery/g01.webp"
+        img="/img/B6-golden-hour.webp"
       />
 
       <section className="bg-black px-[5vw] py-20 md:py-28">
