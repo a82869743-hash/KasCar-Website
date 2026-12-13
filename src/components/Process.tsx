@@ -24,7 +24,7 @@ const STEPS = [
   {
     img: "/img/C4-coat.webp",
     title: "Protect",
-    text: "Ceramic, graphene or PPF locks the finish in. You leave with an aftercare guide and a warranty tracked to your number plate.",
+    text: "Ceramic, graphene or PPF locks the finish in. You leave with the car looking its best and an aftercare guide to keep it that way.",
     tags: ["9H ceramic", "Graphene", "PPF"],
   },
 ];

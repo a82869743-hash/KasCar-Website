@@ -63,14 +63,14 @@ export default function Hero({ ready = true }: { ready?: boolean }) {
         <p data-reveal className="mx-auto mt-3 max-w-md text-white/70">Detailing, ceramic coating & colour PPF — done properly.</p>
         <div data-reveal className="mt-7 flex flex-wrap justify-center gap-3">
           <Button href={waLink("Hi KasCar! I'd like to book a detail.")}>Book your detail</Button>
-          <Button to="packages" variant="ghost">Packages</Button>
+          <Button link="/services" variant="ghost">Services</Button>
         </div>
         <p data-reveal className="mt-7 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 font-mono text-[11px] uppercase tracking-[0.2em] text-white/60">
-          <span><span className="text-flame">★</span> {site.rating.score} Google</span>
+          <span><span className="text-flame">●</span> Gotri, {site.city}</span>
           <span className="h-3 w-px bg-white/25" />
-          <span>{site.stats.cars} cars detailed</span>
+          <span>Open {site.hoursShort}</span>
           <span className="h-3 w-px bg-white/25" />
-          <span>Since {site.stats.since}</span>
+          <span>Pick & drop available</span>
         </p>
       </div>
 

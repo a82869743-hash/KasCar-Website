@@ -198,7 +198,7 @@ export default function Ppf() {
             {[
               ["Self-healing", "Light scratches disappear with heat from the sun."],
               ["Reversible", "Peels off clean — your factory paint stays untouched."],
-              ["10-year film", "Premium urethane with a written warranty."],
+              ["Dedicated PPF room", "Installed in a sealed, dust-controlled room."],
               ["Edge-wrapped", "Tucked panel edges, no visible seams."],
             ].map(([t, d]) => (
               <li key={t} data-reveal className="flex gap-4 border-b border-line pb-5">

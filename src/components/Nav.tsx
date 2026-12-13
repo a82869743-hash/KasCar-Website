@@ -1,24 +1,22 @@
 import { useEffect, useRef, useState } from "react";
-import { gsap, getLenis, scrollToId } from "../lib/smooth";
+import { Link, NavLink, useNavigate } from "react-router-dom";
+import { gsap, getLenis } from "../lib/smooth";
 import { site, waLink } from "../config/site";
 
-const LINKS = [
-  ["hero", "Home"],
-  ["story", "The Detail"],
-  ["services", "Services"],
-  ["transformation", "Before / After"],
-  ["ppf", "Colour PPF"],
-  ["reviews", "Reviews"],
-  ["packages", "Packages"],
-  ["faq", "FAQ"],
-  ["book", "Book Now"],
-  ["visit", "Visit Us"],
+export const PAGES = [
+  ["/", "Home"],
+  ["/services", "Services"],
+  ["/gallery", "Gallery"],
+  ["/about", "About"],
+  ["/franchise", "Franchise"],
+  ["/contact", "Contact"],
 ] as const;
 
 export default function Nav({ visible }: { visible: boolean }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const panel = useRef<HTMLDivElement>(null);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 60);
@@ -45,9 +43,9 @@ export default function Nav({ visible }: { visible: boolean }) {
     }
   }, [open]);
 
-  const go = (id: string) => {
+  const go = (path: string) => {
     setOpen(false);
-    setTimeout(() => scrollToId(id), 350);
+    setTimeout(() => navigate(path), 300);
   };
 
   return (
@@ -57,9 +55,20 @@ export default function Nav({ visible }: { visible: boolean }) {
           visible ? "translate-y-0 opacity-100" : "-translate-y-full opacity-0"
         } ${scrolled ? "bg-black/50 py-3 backdrop-blur-xl" : "py-6"}`}
       >
-        <button onClick={() => scrollToId("top")} className="font-display text-2xl tracking-wide" aria-label="KasCar home">
-          KAS<span className="text-flame">CAR</span>
-        </button>
+        <Link to="/" onClick={() => setOpen(false)} aria-label="KasCar home" className="relative z-[60]">
+          <img src="/logo.svg" alt="KasCar" className="h-8 w-auto md:h-10" />
+        </Link>
+        <nav className="hidden items-center gap-7 lg:flex" aria-label="Main">
+          {PAGES.slice(1).map(([to, label]) => (
+            <NavLink
+              key={to}
+              to={to}
+              className={({ isActive }) => `font-mono text-xs uppercase tracking-[0.2em] transition-colors hover:text-flame ${isActive ? "text-flame" : "text-white/75"}`}
+            >
+              {label}
+            </NavLink>
+          ))}
+        </nav>
         <div className="flex items-center gap-3">
           <a
             href={waLink("Hi KasCar! I'd like to book a detail.")}
@@ -87,7 +96,7 @@ export default function Nav({ visible }: { visible: boolean }) {
         style={{ clipPath: "circle(0% at 95% 4%)" }}
       >
         <nav className="grid gap-1 sm:grid-cols-2 sm:gap-x-16">
-          {LINKS.map(([id, label], i) => (
+          {PAGES.map(([id, label], i) => (
             <button key={id} onClick={() => go(id)} className="group flex items-baseline gap-4 overflow-hidden text-left">
               <span className="menu-item flex items-baseline gap-4">
                 <span className="font-mono text-xs text-flame">{String(i + 1).padStart(2, "0")}</span>
@@ -103,10 +112,9 @@ export default function Nav({ visible }: { visible: boolean }) {
             <p className="text-white">{site.phone}</p>
             <p>{site.email}</p>
           </div>
-          <div className="flex gap-6">
-            <a href={site.socials.instagram} target="_blank" rel="noreferrer" className="hover:text-flame">Instagram</a>
-            <a href={site.socials.youtube} target="_blank" rel="noreferrer" className="hover:text-flame">YouTube</a>
-            <a href={site.socials.facebook} target="_blank" rel="noreferrer" className="hover:text-flame">Facebook</a>
+          <div className="max-w-xs text-right normal-case tracking-normal">
+            <p>{site.addressLines.slice(1).join(", ")}</p>
+            <p className="mt-1 text-white">{site.hours[0].days} · {site.hours[0].time}</p>
           </div>
         </div>
       </div>

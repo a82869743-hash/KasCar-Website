@@ -4,6 +4,7 @@ import "@fontsource/anton/400.css";
 import "@fontsource-variable/inter";
 import "@fontsource/jetbrains-mono/400.css";
 import "./index.css";
+import { BrowserRouter } from "react-router-dom";
 import App from "./App";
 import { faqs, site } from "./config/site";
 
@@ -15,7 +16,9 @@ window.addEventListener("beforeunload", () => window.scrollTo(0, 0));
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <App />
+    <BrowserRouter>
+      <App />
+    </BrowserRouter>
   </StrictMode>,
 );
 
@@ -25,16 +28,24 @@ ld.type = "application/ld+json";
 ld.textContent = JSON.stringify([
   {
     "@context": "https://schema.org",
-    "@type": "AutoWash",
-    name: site.name,
-    description: site.tagline,
+    "@type": "AutoRepair",
+    name: site.legalName,
+    description: "Car detailing, ceramic & graphene coating, PPF, colour PPF, wraps and more in Vadodara.",
     telephone: site.phone,
     email: site.email,
-    address: site.address,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "Opp. Taste of Carnival, Beside HP Petrol Pump, Near Nilamber Circle, Gotri – Vasna Road",
+      addressLocality: "Vadodara",
+      addressRegion: "Gujarat",
+      postalCode: "391410",
+      addressCountry: "IN",
+    },
     image: location.origin + "/og.jpg",
+    logo: location.origin + "/logo-dark.svg",
     url: location.origin,
-    sameAs: Object.values(site.socials),
-    openingHours: site.hours.map((h) => `${h.days} ${h.time}`),
+    sameAs: Object.values(site.socials).filter(Boolean),
+    openingHours: "Mo-Su 10:00-20:00",
   },
   {
     "@context": "https://schema.org",

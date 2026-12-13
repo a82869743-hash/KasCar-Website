@@ -1,17 +1,10 @@
 import { useEffect, useRef } from "react";
+import { Link } from "react-router-dom";
 import { gsap, scrollToId } from "../lib/smooth";
-import { site, waLink } from "../config/site";
+import { mapsLink, site, waLink } from "../config/site";
+import { services } from "../config/services";
 import { Button } from "./ui";
-
-const LINKS = [
-  ["hero", "Home"],
-  ["services", "Services"],
-  ["faq", "FAQ"],
-  ["ppf", "Colour PPF"],
-  ["packages", "Packages"],
-  ["book", "Book"],
-  ["visit", "Visit"],
-] as const;
+import { PAGES } from "./Nav";
 
 /** Footer: CTA, links, and the car rolling in to park in front of a glowing KASCAR wordmark. */
 export default function Footer() {
@@ -45,33 +38,31 @@ export default function Footer() {
       </div>
 
       {/* links */}
-      <div className="mt-16 flex flex-col gap-8 border-y border-line px-[5vw] py-8 md:flex-row md:items-center md:justify-between">
-        <nav className="flex flex-wrap gap-x-8 gap-y-3 font-mono text-xs uppercase tracking-[0.2em] text-white/60">
-          {LINKS.map(([id, l]) => (
-            <button key={id} onClick={() => scrollToId(id)} className="transition-colors hover:text-flame">
-              {l}
-            </button>
+      <div className="mt-16 grid gap-10 border-y border-line px-[5vw] py-12 sm:grid-cols-2 lg:grid-cols-4">
+        <div>
+          <img src="/logo.svg" alt="KasCar" className="h-10 w-auto" loading="lazy" />
+          <p className="mt-4 max-w-xs text-sm text-white/55">{site.tagline}. Premium car care studio in {site.city}.</p>
+        </div>
+        <nav className="grid content-start gap-3 font-mono text-xs uppercase tracking-[0.2em] text-white/60">
+          <p className="text-flame">Pages</p>
+          {PAGES.map(([to, l]) => (
+            <Link key={to} to={to} className="transition-colors hover:text-white">{l}</Link>
           ))}
         </nav>
-        <div className="flex gap-3">
-          {(
-            [
-              ["IG", site.socials.instagram, "Instagram"],
-              ["YT", site.socials.youtube, "YouTube"],
-              ["FB", site.socials.facebook, "Facebook"],
-            ] as const
-          ).map(([short, href, label]) => (
-            <a
-              key={short}
-              href={href}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={label}
-              className="grid h-11 w-11 place-items-center rounded-full border border-line font-mono text-xs transition hover:border-flame hover:bg-flame hover:text-black"
-            >
-              {short}
-            </a>
+        <nav className="grid content-start gap-3 text-sm text-white/60">
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-flame">Services</p>
+          {services.slice(0, 7).map((x) => (
+            <Link key={x.slug} to={`/services/${x.slug}`} className="transition-colors hover:text-white">{x.title}</Link>
           ))}
+          <Link to="/services" className="text-white hover:text-flame">All services →</Link>
+        </nav>
+        <div className="grid content-start gap-3 text-sm text-white/60">
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-flame">Studio</p>
+          <a href={mapsLink} target="_blank" rel="noreferrer" className="hover:text-white">{site.addressLines.slice(1).join(", ")}</a>
+          <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="hover:text-white">{site.phone}</a>
+          <a href={`mailto:${site.email}`} className="hover:text-white">{site.email}</a>
+          <p>{site.hours[0].days} · {site.hours[0].time}</p>
+          <p className="text-white">Pick & drop available</p>
         </div>
       </div>
 
@@ -113,7 +104,7 @@ export default function Footer() {
       </div>
 
       <div className="flex justify-between px-[5vw] pb-28 font-mono md:pb-6 text-[10px] uppercase tracking-widest text-mute">
-        <span>© {new Date().getFullYear()} {site.name} · {site.tagline}</span>
+        <span>© {new Date().getFullYear()} {site.legalName}</span>
         <button onClick={() => scrollToId("top")} className="hover:text-flame">
           Back to top ↑
         </button>

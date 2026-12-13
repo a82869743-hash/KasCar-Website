@@ -6,7 +6,7 @@ import { gsap, ScrollTrigger } from "./smooth";
  *  - [data-reveal]       fades + rises when it enters the viewport
  *  - .line-mask > span   (inside [data-lines]) slides up line by line
  */
-export function useReveals(enabled: boolean) {
+export function useReveals(enabled: boolean, key = "") {
   useEffect(() => {
     if (!enabled) return;
     const ctx = gsap.context(() => {
@@ -29,5 +29,5 @@ export function useReveals(enabled: boolean) {
     });
     ScrollTrigger.refresh();
     return () => ctx.revert();
-  }, [enabled]);
+  }, [enabled, key]);
 }

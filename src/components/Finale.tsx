@@ -2,10 +2,11 @@ import { useState, type FormEvent } from "react";
 import ScrollSequence from "./ScrollSequence";
 import { Button, Kicker, Title } from "./ui";
 import { site, timeSlots, waLink } from "../config/site";
+import { services } from "../config/services";
 
-const SERVICES = ["Ceramic Coating", "Colour PPF", "Paint Correction", "Interior Detailing", "Graphene Coating", "Fresh Package", "Gloss Package", "Armour Package"];
+const SERVICES = [...services.map((s) => s.title), "Not sure — need advice"];
 
-function BookingForm() {
+export function BookingForm({ preset }: { preset?: string }) {
   const [sent, setSent] = useState(false);
   const submit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -17,6 +18,7 @@ function BookingForm() {
       `Phone: ${d.phone}`,
       `Car: ${d.car || "-"}`,
       `Service: ${d.service}`,
+      `Pick & drop: ${d.pickup ? "Yes please" : "No"}`,
       `Preferred date: ${d.date || "Flexible"}`,
       `Time: ${d.slot}`,
       d.note ? `Note: ${d.note}` : "",
@@ -36,7 +38,7 @@ function BookingForm() {
         <input name="date" type="date" className={`${field} [color-scheme:dark]`} />
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
-        <select name="service" aria-label="Service" className={field} defaultValue={SERVICES[0]}>
+        <select name="service" aria-label="Service" className={field} defaultValue={preset ?? SERVICES[0]}>
           {SERVICES.map((s) => (
             <option key={s}>{s}</option>
           ))}
@@ -47,6 +49,9 @@ function BookingForm() {
           ))}
         </select>
       </div>
+      <label className="flex items-center gap-3 text-sm text-white/70">
+        <input type="checkbox" name="pickup" className="h-4 w-4 accent-[#ff7a00]" /> I'd like pick & drop
+      </label>
       <textarea name="note" rows={3} placeholder="Anything we should know?" className={field} />
       <Button type="submit" className="justify-center">Send on WhatsApp</Button>
       <p className="text-center font-mono text-[10px] uppercase tracking-widest text-mute">
@@ -101,7 +106,7 @@ export default function Finale() {
             <Kicker>Book your detail</Kicker>
             <Title className="mt-3 text-[15vw] md:text-[8vw]" lines={["Your turn", <span className="text-flame">to shine.</span>]} />
             <p data-reveal className="mt-6 max-w-md text-white/70">
-              Tell us about your car — we'll reply within the hour with a slot and a quote. Pickup & drop available in the city.
+              Tell us about your car — we'll get back to you with a slot and a quote. Pick & drop available.
             </p>
             <dl data-reveal className="mt-10 grid max-w-md gap-3 font-mono text-sm">
               <div className="flex justify-between border-b border-white/10 pb-3"><dt className="text-mute">Phone</dt><dd>{site.phone}</dd></div>
