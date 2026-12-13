@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "../lib/smooth";
 import { Button } from "./ui";
-import { site, waLink } from "../config/site";
+import { googleReviewsLink, site, waLink } from "../config/site";
 
 
 const SMALL_SCREEN = typeof window !== "undefined" && Math.min(innerWidth, innerHeight) < 768 && innerWidth < 1024;
@@ -66,9 +66,11 @@ export default function Hero({ ready = true }: { ready?: boolean }) {
           <Button link="/services" variant="ghost">Services</Button>
         </div>
         <p data-reveal className="mt-7 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 font-mono text-[11px] uppercase tracking-[0.2em] text-white/60">
-          <span><span className="text-flame">●</span> Gotri, {site.city}</span>
+          <a href={googleReviewsLink} target="_blank" rel="noreferrer" className="transition-colors hover:text-white">
+            <span className="text-flame">★★★★★</span> {site.rating.score} Google · {site.rating.count} reviews
+          </a>
           <span className="h-3 w-px bg-white/25" />
-          <span>Open {site.hoursShort}</span>
+          <span>Gotri, {site.city}</span>
           <span className="h-3 w-px bg-white/25" />
           <span>Pick & drop available</span>
         </p>

@@ -85,7 +85,7 @@ export default function ServiceDetail() {
                 <span className="step-dot relative z-10 grid h-10 w-10 shrink-0 place-items-center rounded-full border border-line bg-line font-mono text-xs text-mute">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <div className="flex-1 rounded-2xl border border-line bg-coal/80 p-6 backdrop-blur md:p-7">
+                <div className="flex-1 rounded-2xl border border-line bg-coal p-6 md:p-7">
                   <h3 className="font-display text-3xl uppercase md:text-4xl">{st.title}</h3>
                   <p className="mt-3 text-white/65">{st.text}</p>
                 </div>

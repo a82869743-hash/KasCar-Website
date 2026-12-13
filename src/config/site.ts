@@ -15,6 +15,8 @@ export const site = {
   mapsQuery: "KASCAR Automotive, Gotri Vasna Road, Near Nilamber Circle, Vadodara 391410",
   hours: [{ days: "Open daily", time: "10:00 AM – 8:00 PM" }],
   hoursShort: "10 AM – 8 PM",
+  // Google Business rating — update when it changes
+  rating: { score: "5.0", count: 11 },
   // add links when available — empty ones are hidden
   socials: { instagram: "", youtube: "", facebook: "" } as Record<string, string>,
 };
@@ -35,4 +37,5 @@ export const waLink = (text: string) =>
   `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
 
 export const mapsLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.mapsQuery || site.address)}`;
+export const googleReviewsLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("KASCAR Automotive Vadodara")}`;
 export const mapsEmbed = `https://maps.google.com/maps?q=${encodeURIComponent(site.mapsQuery)}&z=14&output=embed`;

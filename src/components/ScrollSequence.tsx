@@ -1,6 +1,6 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { ScrollTrigger } from "../lib/smooth";
-import { SEQUENCES, cached, frameUrl, loadImage, type SequenceName } from "../lib/frames";
+import { SEQUENCES, cached, frameUrl, loadImage, type SequenceName, siteReady } from "../lib/frames";
 
 export type Caption = {
   from: number; // scroll progress 0..1 where it appears
@@ -78,8 +78,12 @@ export default function ScrollSequence({ id, name, segments, length = 4, caption
       const show = Math.round(st8.pos);
       const img = nearest(show);
       if (img?.naturalWidth) {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
         const w = cvs.clientWidth, h = cvs.clientHeight;
+        // portrait screens: fit the whole frame; landscape: fill
+        const cr = w / h;
+        const scale = cr < 1 ? Math.min(w / img.naturalWidth, (h * 0.62) / img.naturalHeight) : Math.max(w / img.naturalWidth, h / img.naturalHeight);
+        // never render more pixels than the frame actually has — big win on retina screens
+        const dpr = Math.max(1, Math.min(window.devicePixelRatio || 1, 2, 1 / scale));
         if (cvs.width !== Math.round(w * dpr) || cvs.height !== Math.round(h * dpr)) {
           cvs.width = Math.round(w * dpr);
           cvs.height = Math.round(h * dpr);
@@ -87,9 +91,6 @@ export default function ScrollSequence({ id, name, segments, length = 4, caption
         }
         if (st8.drawn !== show) {
           st8.drawn = show;
-          // portrait screens: fit the whole frame; landscape: fill
-          const cr = w / h;
-          const scale = cr < 1 ? Math.min(w / img.naturalWidth, (h * 0.62) / img.naturalHeight) : Math.max(w / img.naturalWidth, h / img.naturalHeight);
           const dw = img.naturalWidth * scale, dh = img.naturalHeight * scale;
           const x = (w - dw) / 2, y = (h - dh) / 2 - (cr < 1 ? h * 0.04 : 0);
           ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -125,7 +126,7 @@ export default function ScrollSequence({ id, name, segments, length = 4, caption
         const seen = new Set([0]);
         for (const step of [8, 4, 2, 1])
           for (let i = 0; i < count; i += step) if (!seen.has(i)) (seen.add(i), order.push(i));
-        order.forEach((i) => loadImage(urls[i]).then(() => ((state.current.drawn = -1), request())));
+        siteReady.then(() => order.forEach((i) => loadImage(urls[i]).then(() => ((state.current.drawn = -1), request()))));
       },
       { rootMargin: "500% 0px" },
     );

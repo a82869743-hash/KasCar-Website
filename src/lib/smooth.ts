@@ -9,7 +9,7 @@ let lenis: Lenis | null = null;
 /** Buttery smooth scrolling, wired into GSAP's ticker so ScrollTrigger stays in sync. */
 export function initSmoothScroll() {
   if (lenis) return lenis;
-  lenis = new Lenis({ lerp: 0.09, wheelMultiplier: 1 });
+  lenis = new Lenis({ lerp: 0.14, wheelMultiplier: 1 });
   lenis.on("scroll", ScrollTrigger.update);
   gsap.ticker.add((t) => lenis?.raf(t * 1000));
   gsap.ticker.lagSmoothing(0);

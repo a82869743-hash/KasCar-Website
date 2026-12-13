@@ -42,7 +42,7 @@ export function ContactDock({ visible }: { visible: boolean }) {
       </a>
       <nav
         aria-label="Quick contact"
-        className={`fixed inset-x-3 bottom-3 z-40 grid grid-cols-3 overflow-hidden rounded-2xl border border-line bg-black/85 font-mono text-[10px] uppercase tracking-[0.15em] shadow-2xl backdrop-blur-xl transition-all duration-500 md:hidden ${show}`}
+        className={`fixed inset-x-3 bottom-3 z-40 grid grid-cols-3 overflow-hidden rounded-2xl border border-line bg-black/95 font-mono text-[10px] uppercase tracking-[0.15em] shadow-2xl transition-all duration-500 md:hidden ${show}`}
         style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
       >
         <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="flex flex-col items-center gap-1 py-3 text-white/80">

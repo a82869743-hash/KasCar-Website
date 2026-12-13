@@ -28,7 +28,7 @@ export function BookingForm({ preset }: { preset?: string }) {
   };
   const field = "w-full rounded-xl border border-line bg-black/60 px-4 py-3.5 text-white placeholder:text-white/30 outline-none transition focus:border-flame";
   return (
-    <form onSubmit={submit} data-reveal className="grid gap-4 rounded-3xl border border-line bg-coal/80 p-7 backdrop-blur-xl md:p-9">
+    <form onSubmit={submit} data-reveal className="grid gap-4 rounded-3xl border border-line bg-coal/95 p-7 md:p-9">
       <div className="grid gap-4 sm:grid-cols-2">
         <input name="name" required placeholder="Your name" className={field} autoComplete="name" />
         <input name="phone" required type="tel" placeholder="Phone number" className={field} autoComplete="tel" />

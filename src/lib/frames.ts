@@ -44,6 +44,11 @@ export function loadImage(url: string): Promise<HTMLImageElement> {
 
 export const cached = (url: string) => cache.get(url);
 
+// Scroll videos wait until the loader is done so they don't fight the first screen for bandwidth.
+let markReady: () => void = () => {};
+export const siteReady = new Promise<void>((r) => (markReady = r));
+export const markSiteReady = () => markReady();
+
 /** Loads every frame of a sequence, reporting progress 0..1. */
 export async function loadSequence(name: SequenceName, onProgress?: (p: number) => void) {
   const count = SEQUENCES[name];

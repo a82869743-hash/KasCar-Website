@@ -14,7 +14,7 @@ export default function Footer() {
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ scrollTrigger: { trigger: stage.current, start: "top bottom", end: "bottom bottom", scrub: 0.8 } });
       tl.fromTo(".ft-word", { yPercent: 25, opacity: 0.2 }, { yPercent: 0, opacity: 1, ease: "power2.out", duration: 1 }, 0)
-        .fromTo(".ft-car", { xPercent: -130, filter: "blur(6px)" }, { xPercent: 0, filter: "blur(0px)", ease: "power3.out", duration: 0.85 }, 0)
+        .fromTo(".ft-car", { xPercent: -130 }, { xPercent: 0, ease: "power3.out", duration: 0.85 }, 0)
         .fromTo(".ft-wheel", { rotation: -900, opacity: 1 }, { rotation: 0, ease: "power3.out", duration: 0.85 }, 0)
         // parked: drop the spinning overlays so the real wheels & calipers show
         .to(".ft-wheel", { opacity: 0, duration: 0.15 }, 0.85);
@@ -68,7 +68,7 @@ export default function Footer() {
 
       {/* wordmark stage */}
       <div ref={stage} className="relative h-[60vw] min-h-[260px] overflow-hidden md:h-[42vw]">
-        <div className="pointer-events-none absolute inset-x-0 bottom-[12%] mx-auto h-[45%] w-[70%] rounded-[50%] bg-flame/25 blur-[90px]" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-[12%] mx-auto h-[45%] w-[70%] rounded-[50%] bg-[radial-gradient(closest-side,rgba(255,122,0,.28),transparent)]" />
         <p
           className="ft-word pointer-events-none absolute inset-x-0 top-[2%] select-none text-center font-display text-[27vw] leading-[0.8]"
           style={{

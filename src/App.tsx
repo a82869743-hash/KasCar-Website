@@ -1,19 +1,26 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { Route, Routes, useLocation } from "react-router-dom";
 import Loader from "./components/Loader";
 import Nav from "./components/Nav";
 import Footer from "./components/Footer";
 import { ContactDock, ProgressLine } from "./components/Chrome";
 import Home from "./pages/Home";
-import ServicesPage from "./pages/ServicesPage";
-import ServiceDetail from "./pages/ServiceDetail";
-import Gallery from "./pages/Gallery";
-import About from "./pages/About";
-import Franchise from "./pages/Franchise";
-import Contact from "./pages/Contact";
-import NotFound from "./pages/NotFound";
+const ServicesPage = lazy(() => import("./pages/ServicesPage"));
+const ServiceDetail = lazy(() => import("./pages/ServiceDetail"));
+const Gallery = lazy(() => import("./pages/Gallery"));
+const About = lazy(() => import("./pages/About"));
+const Franchise = lazy(() => import("./pages/Franchise"));
+const Contact = lazy(() => import("./pages/Contact"));
+const NotFound = lazy(() => import("./pages/NotFound"));
 import { initSmoothScroll, ScrollTrigger } from "./lib/smooth";
 import { useReveals } from "./lib/useReveals";
+import { markSiteReady } from "./lib/frames";
+
+/** Registers scroll reveals once the (possibly lazy-loaded) page has actually mounted. */
+function Reveals({ ready, path }: { ready: boolean; path: string }) {
+  useReveals(ready, path);
+  return null;
+}
 
 export default function App() {
   const [ready, setReady] = useState(false);
@@ -28,6 +35,7 @@ export default function App() {
 
   useEffect(() => {
     if (!ready) return;
+    markSiteReady();
     const lenis = initSmoothScroll();
     lenis.scrollTo(0, { immediate: true, force: true });
     lenis.start();
@@ -43,7 +51,6 @@ export default function App() {
     return () => cancelAnimationFrame(id);
   }, [pathname, ready]);
 
-  useReveals(ready, pathname);
 
   return (
     <>
@@ -52,16 +59,18 @@ export default function App() {
       <Nav visible={ready} />
       <main key={pathname}>
         <div id="top" />
+        <Suspense fallback={<div className="min-h-screen bg-black" />}>
         <Routes>
-          <Route path="/" element={<Home ready={ready} />} />
-          <Route path="/services" element={<ServicesPage />} />
-          <Route path="/services/:slug" element={<ServiceDetail />} />
-          <Route path="/gallery" element={<Gallery />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/franchise" element={<Franchise />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="*" element={<NotFound />} />
+          <Route path="/" element={<><Home ready={ready} /><Reveals ready={ready} path={pathname} /></>} />
+          <Route path="/services" element={<><ServicesPage /><Reveals ready={ready} path={pathname} /></>} />
+          <Route path="/services/:slug" element={<><ServiceDetail /><Reveals ready={ready} path={pathname} /></>} />
+          <Route path="/gallery" element={<><Gallery /><Reveals ready={ready} path={pathname} /></>} />
+          <Route path="/about" element={<><About /><Reveals ready={ready} path={pathname} /></>} />
+          <Route path="/franchise" element={<><Franchise /><Reveals ready={ready} path={pathname} /></>} />
+          <Route path="/contact" element={<><Contact /><Reveals ready={ready} path={pathname} /></>} />
+          <Route path="*" element={<><NotFound /><Reveals ready={ready} path={pathname} /></>} />
         </Routes>
+        </Suspense>
       </main>
       <Footer />
       <ContactDock visible={ready} />

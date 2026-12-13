@@ -53,7 +53,7 @@ export default function Nav({ visible }: { visible: boolean }) {
       <header
         className={`fixed inset-x-0 top-0 z-50 flex items-center justify-between px-[5vw] transition-all duration-500 ${
           visible ? "translate-y-0 opacity-100" : "-translate-y-full opacity-0"
-        } ${scrolled ? "bg-black/50 py-3 backdrop-blur-xl" : "py-6"}`}
+        } ${scrolled ? "bg-black/85 py-3" : "py-6"}`}
       >
         <Link to="/" onClick={() => setOpen(false)} aria-label="KasCar home" className="relative z-[60]">
           <img src="/logo.svg" alt="KasCar" className="h-8 w-auto md:h-10" />
