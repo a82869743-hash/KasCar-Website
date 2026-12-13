@@ -49,3 +49,7 @@ html.lenis, html.lenis body { height: auto; }
   0% { transform: translateY(-100%); }
   100% { transform: translateY(200%); }
 }
+
+/* customiser: panels rise in on each step */
+@keyframes kc-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.kc-rise { animation: kc-rise .55s cubic-bezier(.2,.7,.2,1) both; }
