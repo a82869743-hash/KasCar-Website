@@ -50,7 +50,7 @@ function business() {
     alternateName: [BRAND, "KASCAR", "KasCar Automotive", "KasCar Vadodara"],
     slogan: site.tagline,
     description:
-      "Premium car detailing studio in Vadodara offering ceramic coating, graphene coating, paint protection film (PPF), colour PPF, heat control film, sunroof PPF, premium car wash, interior and exterior detailing, vinyl wraps, denting & painting, accessories, customisation and modification.",
+      "Premium car and bike detailing studio in Vadodara offering ceramic coating, graphene coating, paint protection film (PPF), colour PPF, heat control film, sunroof PPF, premium car wash, interior and exterior detailing, vinyl wraps, denting & painting, accessories, customisation and modification. Bike PPF, colour PPF and coatings too.",
     url: url("/"),
     telephone: PHONE,
     email: site.email,
@@ -139,7 +139,7 @@ type Simple = { title: string; description: string; image?: string; label: strin
 const SIMPLE: Record<string, Simple> = {
   "/services": {
     title: "Car Detailing Services in Vadodara: Coating, PPF & Wraps",
-    description: `${services.length} car care services under one roof in Vadodara: ceramic & graphene coating, PPF, colour PPF, heat control film, wash, detailing, wraps, denting & painting and more.`,
+    description: `${services.length} car care services under one roof in Vadodara, with PPF and coatings for bikes too: ceramic & graphene coating, PPF, colour PPF, heat control film, wash, detailing, wraps, denting & painting and more.`,
     image: "/img/B1-studio-clean.webp",
     label: "Services",
     type: "CollectionPage",
@@ -196,7 +196,7 @@ export function pageMeta(rawPath: string): Meta {
   if (path === "/") {
     const title = "Car Detailing, Ceramic Coating & PPF in Vadodara | KasCar";
     const description =
-      "KasCar, Gotri – Vasna Road, Vadodara: ceramic & graphene coating, PPF, colour PPF, heat control film, wraps, detailing, denting & painting. 5.0★ on Google. Pick & drop.";
+      "KasCar, Gotri – Vasna Road, Vadodara: ceramic & graphene coating, PPF and colour PPF for cars & bikes, detailing, wraps, denting & painting. 5.0★ on Google.";
     return { path, title, description, image: abs(DEFAULT_IMG), type: "website", jsonLd: [...base, webPage("WebPage", path, title, description), faqPage(faqs)] };
   }
 
@@ -318,7 +318,7 @@ export function llmsTxt(): string {
   const L: string[] = [];
   L.push(`# ${site.legalName} (KasCar)`);
   L.push("");
-  L.push(`> Premium car detailing studio in Vadodara, Gujarat, India. Ceramic coating, graphene coating, paint protection film (PPF), colour PPF, heat control film, sunroof PPF, premium car wash, interior & exterior detailing, vinyl wraps, denting & painting, accessories, customisation and modification. Rated ${site.rating.score}★ on Google (${site.rating.count} reviews).`);
+  L.push(`> Premium car and bike detailing studio in Vadodara, Gujarat, India. Ceramic coating, graphene coating, paint protection film (PPF), colour PPF, heat control film, sunroof PPF, premium car wash, interior & exterior detailing, vinyl wraps, denting & painting, accessories, customisation and modification. Also bike PPF, colour PPF, ceramic and graphene coating for bikes. Rated ${site.rating.score}★ on Google (${site.rating.count} reviews).`);
   L.push("");
   L.push("## Key facts");
   L.push(`- Address: ${site.address}`);

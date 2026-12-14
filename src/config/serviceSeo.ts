@@ -9,44 +9,48 @@ const QUOTE = "It depends on your car's size, the paint's condition and the pack
 
 export const serviceSeo: Record<string, ServiceSeo> = {
   "ceramic-coating": {
-    title: "Ceramic Coating in Vadodara",
-    description: "Professional ceramic coating in Vadodara at KasCar: paint correction, deep gloss, water beading and easy washing. Gotri – Vasna Road. Pick & drop available.",
+    title: "Ceramic Coating for Cars & Bikes in Vadodara",
+    description: "Ceramic coating for cars and bikes in Vadodara at KasCar: paint correction, deep gloss, water beading and easy washing. Gotri – Vasna Road. Pick & drop available.",
     faqs: [
       { q: "What is ceramic coating?", a: "Ceramic coating is a liquid layer that bonds to your car's clear coat and hardens into a thin, glass-like shell. It adds gloss, makes water bead and roll off, and stops dirt from sticking, so the car stays cleaner and washes faster." },
       { q: "How much does ceramic coating cost in Vadodara?", a: QUOTE },
       { q: "How long does ceramic coating last?", a: "It depends on the coating and how the car is washed. Coatings are rated from about one year up to several years. We'll tell you exactly what the coating we recommend is rated for, and how to keep it at its best." },
       { q: "Does ceramic coating stop scratches and stone chips?", a: "It resists light wash marks and makes the paint harder to stain, but it does not stop stone chips or deep scratches. For chip protection you need paint protection film (PPF). Many owners do PPF on the front and ceramic over the rest." },
+      { q: "Do you do ceramic coating for bikes?", a: "Yes. We coat bikes as well as cars: the tank, fairings, fenders and painted panels get the same prep and coating, so they stay glossy and easy to clean. Send your bike model on WhatsApp (99093 97050) for a quote." },
       { q: "Is paint correction needed before ceramic coating?", a: "Usually yes. The coating locks in whatever is under it, so swirls and light scratches are polished out first. We inspect the paint under studio lights and only correct what it needs." },
     ],
   },
   "graphene-coating": {
-    title: "Graphene Coating in Vadodara",
-    description: "Graphene coating for cars in Vadodara: slicker than ceramic, fewer water spots, made for Indian heat. Prep, paint correction and curing in-studio at KasCar.",
+    title: "Graphene Coating for Cars & Bikes in Vadodara",
+    description: "Graphene coating for cars and bikes in Vadodara: slicker than ceramic, fewer water spots, made for Indian heat. Prep, paint correction and curing in-studio at KasCar.",
     faqs: [
       { q: "What is graphene coating?", a: "Graphene coating is a paint coating reinforced with graphene. Compared with a standard ceramic coating it is slicker, spreads heat better and tends to leave fewer water spots, which suits cars in the Indian sun." },
       { q: "Graphene vs ceramic coating: which is better?", a: "Both protect and add gloss. Graphene is the newer option with better slickness and fewer water spots, and is a good pick for daily drivers parked outdoors. Ceramic is proven and great for well-kept cars. We'll recommend one after seeing your car." },
       { q: "How much does graphene coating cost in Vadodara?", a: QUOTE },
+      { q: "Can you do graphene coating on a bike?", a: "Yes. We work on bikes as well as cars. Graphene coating on a bike's tank and panels keeps them glossy and makes cleaning easier. Send your bike model on WhatsApp (99093 97050) for a quote." },
       { q: "Can graphene coating go on top of PPF?", a: "Yes. A coating over PPF makes the film easier to clean and adds gloss. Tell us when you book and we'll plan both together." },
     ],
   },
   "paint-protection-film": {
-    title: "Paint Protection Film (PPF) in Vadodara",
-    description: "Clear, self-healing paint protection film (PPF) in Vadodara. Full-body or front-end PPF against stone chips and scratches, installed in KasCar's dedicated PPF room.",
+    title: "Car & Bike PPF in Vadodara: Paint Protection Film",
+    description: "Clear, self-healing paint protection film (PPF) for cars and bikes in Vadodara. Full-body or front-end PPF against chips and scratches, in KasCar's PPF room.",
     faqs: [
       { q: "What is PPF on a car?", a: "PPF (paint protection film) is a clear urethane film laid over the paint. It takes the hit from stone chips, light scratches and stains, and light swirl marks in the top layer heal with heat. Your original paint stays protected underneath." },
       { q: "How much does PPF cost in Vadodara?", a: "It depends on the film, whether you cover the full body or only high-impact areas like the bumper and bonnet, and your car's size. Send your car model on WhatsApp (99093 97050) and we'll share an exact quote." },
       { q: "Will PPF damage my factory paint?", a: "No. Quality PPF is laid on clean, decontaminated paint and can be removed later without harming factory paint. It protects the paint underneath." },
       { q: "Full-body PPF or partial PPF?", a: "Full-body PPF protects every painted panel. Partial (front-end) PPF covers the areas that take the most chips: bumper, bonnet, fenders and mirrors. Highway drivers and new cars often go full-body; we'll help you choose." },
+      { q: "Do you do PPF for bikes?", a: "Yes. Bike PPF protects the tank, fairings and painted panels from scratches, knee and boot rub and chips. Send your bike model on WhatsApp (99093 97050) and we'll quote for the parts you want covered." },
       { q: "Does PPF turn yellow?", a: "Good-quality modern PPF is made to resist yellowing. Cheap films can yellow in the sun, which is why the film choice matters. We'll show you the film before we start." },
     ],
   },
   "colour-ppf": {
-    title: "Colour PPF in Vadodara: Gloss, Satin & Matte",
+    title: "Colour PPF for Cars & Bikes in Vadodara",
     description: "Change your car's colour with colour PPF in Vadodara: gloss, satin and matte shades that protect the paint and peel off clean. See colours at KasCar studio.",
     faqs: [
       { q: "What is colour PPF?", a: "Colour PPF is paint protection film that comes in a colour. It changes the look of your car, in gloss, satin or matte finishes, while protecting the paint like clear PPF. It can be removed later and the original paint is untouched." },
       { q: "Colour PPF vs vinyl wrap: what's the difference?", a: "Both change the colour. Colour PPF is thicker, self-healing and protects against chips; vinyl wrap is thinner and mainly cosmetic. Colour PPF costs more but protects more." },
       { q: "How much does colour PPF cost in Vadodara?", a: QUOTE },
+      { q: "Can I get colour PPF on my bike?", a: "Yes. Colour PPF works on bikes too: change the colour of the tank and panels while protecting the paint underneath, and peel it off later if you change your mind." },
       { q: "Can I see colour PPF shades before choosing?", a: "Yes. Visit the studio to see samples, or try colours on our online customiser first and bring your shortlist." },
     ],
   },
