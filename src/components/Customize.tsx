@@ -323,7 +323,7 @@ export default function Customize({ page = false }: { page?: boolean }) {
 
         {/* ── Step panel ── */}
         {cur && (
-          <div className="relative z-20 flex flex-col px-[5vw] pb-10 pt-2 lg:absolute lg:bottom-[7%] lg:left-[5vw] lg:top-[11%] lg:w-[360px] lg:px-0 lg:pb-0 lg:pt-0">
+          <div className="relative z-20 flex flex-col px-[5vw] pb-10 pt-2 lg:absolute lg:bottom-[7%] lg:left-[5vw] lg:top-[11%] lg:w-[400px] lg:px-0 lg:pb-0 lg:pt-0">
             <div className="flex items-baseline justify-between">
               <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-flame">
                 Step {String(step + 1).padStart(2, "0")} / {String(N).padStart(2, "0")}
@@ -333,7 +333,11 @@ export default function Customize({ page = false }: { page?: boolean }) {
             <h3 key={cur.id} className="kc-rise mt-2 font-display text-5xl uppercase leading-none md:text-6xl">{cur.title}</h3>
             <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.25em] text-white/50">{cur.sub}</p>
 
-            <div key={cur.id + "-list"} className="kc-rise mt-6 grid min-h-0 flex-1 auto-rows-min grid-cols-2 gap-2 overflow-y-auto pr-1 [scrollbar-width:thin] lg:grid-cols-1">
+            <div
+              key={cur.id + "-list"}
+              data-lenis-prevent
+              className={`kc-rise kc-scroll mt-6 grid min-h-0 flex-1 auto-rows-min grid-cols-2 gap-2 overflow-y-auto overscroll-contain pr-1 ${(cur.key ? LISTS[cur.key].length : ADDONS.length) > 5 ? "lg:grid-cols-2" : "lg:grid-cols-1"}`}
+            >
               {cur.key &&
                 LISTS[cur.key].map((o, i) => {
                   const k = cur.key!;
@@ -354,7 +358,7 @@ export default function Customize({ page = false }: { page?: boolean }) {
                   const on = b.addons.includes(a);
                   return (
                     <button key={a} onClick={() => setB((x) => ({ ...x, addons: on ? x.addons.filter((y) => y !== a) : [...x.addons, a] }))} aria-pressed={on} className={`justify-between ${cardCls(on)}`}>
-                      <span className="text-[13px] font-semibold">{a}</span>
+                      <span className="text-[13px] font-semibold leading-tight">{a}</span>
                       {tick(on)}
                     </button>
                   );

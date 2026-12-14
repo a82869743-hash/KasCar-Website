@@ -8,8 +8,8 @@ export type SequenceName =
 
 export const SEQUENCES: Record<SequenceName, number> = {
   "V1-detail-story": 96,
-  "V2-wash-spray": 96,
-  "V4-ppf-wrap": 70,
+  "V2-wash-spray": 192,
+  "V4-ppf-wrap": 120,
   "V5-door-exit": 70,
 };
 
@@ -32,8 +32,9 @@ export function loadImage(url: string): Promise<HTMLImageElement> {
     const img = new Image();
     img.decoding = "async";
     img.onload = () => {
-      cache.set(url, img);
-      resolve(img);
+      // decode off the main thread before it's drawn, so scrubbing never stalls on a fresh frame
+      const done = () => (cache.set(url, img), resolve(img));
+      img.decode ? img.decode().then(done, done) : done();
     };
     img.onerror = () => resolve(img); // never block the page on one bad frame
     img.src = url;

@@ -72,3 +72,9 @@ html.lenis, html.lenis body { height: auto; }
   .kc-hero-img, .kc-hero-line, .kc-hero-fade, .kc-hero-rule, .kc-hero-sheen { animation: none !important; transition: none !important; transform: none !important; opacity: 1; }
   .kc-hero-sheen { opacity: 0; }
 }
+
+/* thin dark scrollbar for in-panel lists */
+.kc-scroll { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.18) transparent; }
+.kc-scroll::-webkit-scrollbar { width: 4px; }
+.kc-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,.18); border-radius: 4px; }
+.kc-scroll::-webkit-scrollbar-track { background: transparent; }

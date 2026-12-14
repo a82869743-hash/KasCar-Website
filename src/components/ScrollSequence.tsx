@@ -73,7 +73,7 @@ export default function ScrollSequence({ id, name, segments, length = 4, caption
       // ease toward the scroll position, like a scrub, so frames glide instead of jumping
       const diff = st8.target - st8.pos;
       const settled = Math.abs(diff) < 0.02;
-      st8.pos = settled ? st8.target : st8.pos + diff * 0.22;
+      st8.pos = settled ? st8.target : st8.pos + diff * 0.2;
       // always draw one whole frame (no blending = no ghosting/blur)
       const show = Math.round(st8.pos);
       const img = nearest(show);
@@ -121,10 +121,10 @@ export default function ScrollSequence({ id, name, segments, length = 4, caption
       ([e]) => {
         if (!e.isIntersecting || started) return;
         started = true;
-        // coarse to fine: every 8th frame first so scrubbing works right away, then fill the gaps
+        // coarse to fine: every 16th frame first so scrubbing works right away, then fill the gaps
         const order: number[] = [];
         const seen = new Set([0]);
-        for (const step of [8, 4, 2, 1])
+        for (const step of [16, 8, 4, 2, 1])
           for (let i = 0; i < count; i += step) if (!seen.has(i)) (seen.add(i), order.push(i));
         siteReady.then(() => order.forEach((i) => loadImage(urls[i]).then(() => ((state.current.drawn = -1), request()))));
       },

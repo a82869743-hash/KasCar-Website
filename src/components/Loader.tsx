@@ -25,8 +25,8 @@ function criticalAssets() {
     return urls;
   }
   urls.push("/video/hero-ppf-start.webp");
-  // a light skeleton of the wash video (every 8th frame); the rest streams in while you scroll
-  for (let i = 0; i < SEQUENCES["V2-wash-spray"]; i += 8) urls.push(frameUrl("V2-wash-spray", i));
+  // a light skeleton of the wash video (every 16th frame); the rest streams in while you scroll
+  for (let i = 0; i < SEQUENCES["V2-wash-spray"]; i += 16) urls.push(frameUrl("V2-wash-spray", i));
   return urls;
 }
 
