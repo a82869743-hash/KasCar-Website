@@ -1,5 +1,5 @@
 import Customize from "../components/Customize";
-import { Button, Kicker, usePageTitle } from "../components/ui";
+import { Button, Kicker } from "../components/ui";
 import { site } from "../config/site";
 
 const STEPS = [
@@ -9,7 +9,6 @@ const STEPS = [
 ];
 
 export default function CustomizePage() {
-  usePageTitle("Customisation studio");
   return (
     <>
       <Customize page />

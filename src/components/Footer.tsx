@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { gsap, scrollToId } from "../lib/smooth";
 import { mapsLink, site, waLink } from "../config/site";
 import { services } from "../config/services";
+import { areasServed } from "../config/seo";
 import { Button } from "./ui";
 import { PAGES } from "./Nav";
 
@@ -51,7 +52,7 @@ export default function Footer() {
         </nav>
         <nav className="grid content-start gap-3 text-sm text-white/60">
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-flame">Services</p>
-          {services.slice(0, 7).map((x) => (
+          {services.map((x) => (
             <Link key={x.slug} to={`/services/${x.slug}`} className="transition-colors hover:text-white">{x.title}</Link>
           ))}
           <Link to="/services" className="text-white hover:text-flame">All services →</Link>
@@ -103,6 +104,9 @@ export default function Footer() {
         </div>
       </div>
 
+      <p className="px-[5vw] pb-4 text-xs leading-relaxed text-white/40">
+        Car detailing, ceramic coating & PPF for car owners across Vadodara: {areasServed.join(" · ")}.
+      </p>
       <div className="flex justify-between px-[5vw] pb-28 font-mono md:pb-6 text-[10px] uppercase tracking-widest text-mute">
         <span>© {new Date().getFullYear()} {site.legalName}</span>
         <button onClick={() => scrollToId("top")} className="hover:text-flame">

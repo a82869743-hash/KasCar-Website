@@ -20,6 +20,7 @@ const BlogPost = lazy(pageImports.post);
 import { initSmoothScroll, ScrollTrigger } from "./lib/smooth";
 import { useReveals } from "./lib/useReveals";
 import { markSiteReady } from "./lib/frames";
+import { useSeo } from "./lib/useSeo";
 
 /** Registers scroll reveals once the (possibly lazy-loaded) page has actually mounted. */
 function Reveals({ ready, path }: { ready: boolean; path: string }) {
@@ -30,6 +31,7 @@ function Reveals({ ready, path }: { ready: boolean; path: string }) {
 export default function App() {
   const [ready, setReady] = useState(false);
   const { pathname } = useLocation();
+  useSeo(pathname);
 
   useEffect(() => {
     window.scrollTo(0, 0);

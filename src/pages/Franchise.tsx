@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { Button, Kicker, PageHero, Title, usePageTitle } from "../components/ui";
+import { Button, Kicker, PageHero, Title } from "../components/ui";
 import { site, waLink } from "../config/site";
 
 const WHY = [
@@ -56,7 +56,6 @@ function FranchiseForm() {
 }
 
 export default function Franchise() {
-  usePageTitle("Franchise");
   return (
     <>
       <PageHero

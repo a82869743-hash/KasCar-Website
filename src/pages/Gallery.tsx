@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { getLenis } from "../lib/smooth";
-import { Button, PageHero, usePageTitle } from "../components/ui";
+import { Button, PageHero } from "../components/ui";
 import { waLink } from "../config/site";
 
 const PHOTOS = [
@@ -21,7 +21,6 @@ const PHOTOS = [
 ] as const;
 
 export default function Gallery() {
-  usePageTitle("Gallery");
   const [open, setOpen] = useState<number | null>(null);
   const touch = useRef(0);
   const step = useCallback((d: number) => setOpen((o) => (o === null ? o : (o + d + PHOTOS.length) % PHOTOS.length)), []);

@@ -1,10 +1,9 @@
-import { PageHero, Kicker, Title, Button, usePageTitle } from "../components/ui";
+import { PageHero, Kicker, Title, Button } from "../components/ui";
 import { ServiceCard } from "../components/Services";
 import { services } from "../config/services";
 import { waLink } from "../config/site";
 
 export default function ServicesPage() {
-  usePageTitle("Services");
   return (
     <>
       <PageHero

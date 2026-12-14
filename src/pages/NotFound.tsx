@@ -1,7 +1,6 @@
-import { Button, Title, usePageTitle } from "../components/ui";
+import { Button, Title } from "../components/ui";
 
 export default function NotFound() {
-  usePageTitle("Page not found");
   return (
     <section className="hex-bg flex min-h-[80svh] flex-col items-start justify-center bg-black px-[5vw] pt-32">
       <p className="font-mono text-xs uppercase tracking-[0.3em] text-flame">404</p>

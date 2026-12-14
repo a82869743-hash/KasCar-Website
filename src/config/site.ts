@@ -25,6 +25,8 @@ export const timeSlots = ["Morning (10–1)", "Afternoon (1–4)", "Evening (4�
 
 // Edit freely — these show in the FAQ above the booking form.
 export const faqs = [
+  { q: "Where is KasCar located?", a: "KASCAR Automotive is on Gotri – Vasna Road in Vadodara, near Nilamber Circle, opposite Taste of Carnival and beside the HP petrol pump. Tap Directions for Google Maps." },
+  { q: "How much do ceramic coating and PPF cost in Vadodara?", a: "It depends on your car's size, the paint's condition and the package. Send your car model on WhatsApp and we'll share an exact quote and the next free slot." },
   { q: "Do you offer pick & drop?", a: "Yes. Pick & drop is available — mention it when you book on WhatsApp and we'll schedule a time that suits you." },
   { q: "What are your timings?", a: "The studio is open from 10 AM to 8 PM. Booking ahead on WhatsApp or a call is the best way to get your slot." },
   { q: "How long does a service take?", a: "A premium wash is done the same day. Detailing usually takes a day, while ceramic, graphene and PPF jobs need extra time for prep and curing — we'll give you an exact timeline when you book." },

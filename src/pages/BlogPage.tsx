@@ -1,9 +1,8 @@
-import { PageHero, usePageTitle } from "../components/ui";
+import { PageHero } from "../components/ui";
 import { PostCard } from "../components/Blog";
 import { posts } from "../config/blog";
 
 export default function BlogPage() {
-  usePageTitle("Blog");
   return (
     <>
       <PageHero kicker="Blog" title={["Car care", <span className="text-flame">journal.</span>]} sub="Honest advice on coatings, PPF, detailing and keeping your car looking new — from the KasCar studio." img="/img/C3-polish.webp" />

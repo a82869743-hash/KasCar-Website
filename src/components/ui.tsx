@@ -77,17 +77,6 @@ export function Button({ children, href, to, link, variant = "solid", className 
   );
 }
 
-/** Sets the browser tab title for a page. */
-let defaultDesc: string | null = null;
-export function usePageTitle(title: string, description?: string) {
-  useEffect(() => {
-    document.title = title ? `${title} | KasCar Vadodara` : "KasCar — Car Detailing, Ceramic Coating & PPF in Vadodara";
-    const meta = document.querySelector<HTMLMetaElement>('meta[name="description"]');
-    if (!meta) return;
-    defaultDesc ??= meta.content;
-    meta.content = description || defaultDesc;
-  }, [title, description]);
-}
 
 const SECTION: Record<string, string> = { services: "Services", gallery: "Gallery", about: "About", franchise: "Franchise", contact: "Contact", blog: "Blog", customize: "Customise" };
 

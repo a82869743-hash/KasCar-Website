@@ -1,4 +1,4 @@
-import { Button, Kicker, PageHero, Title, usePageTitle } from "../components/ui";
+import { Button, Kicker, PageHero, Title } from "../components/ui";
 import { services } from "../config/services";
 import { site } from "../config/site";
 
@@ -17,7 +17,6 @@ const VALUES = [
 ];
 
 export default function About() {
-  usePageTitle("About");
   return (
     <>
       <PageHero

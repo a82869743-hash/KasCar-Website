@@ -1,9 +1,8 @@
-import { Button, Kicker, PageHero, Title, usePageTitle } from "../components/ui";
+import { Button, Kicker, PageHero, Title } from "../components/ui";
 import { BookingForm } from "../components/Finale";
 import { mapsEmbed, mapsLink, site, waLink } from "../config/site";
 
 export default function Contact() {
-  usePageTitle("Contact");
   const tel = `tel:${site.phone.replace(/\s/g, "")}`;
   const CARDS = [
     { label: "Call", value: site.phone, href: tel },

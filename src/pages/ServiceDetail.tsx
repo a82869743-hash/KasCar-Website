@@ -1,16 +1,16 @@
 import { useEffect, useRef } from "react";
 import { Link, useParams } from "react-router-dom";
 import { gsap } from "../lib/smooth";
-import { Button, Kicker, PageHero, Title, usePageTitle } from "../components/ui";
+import { Button, Kicker, PageHero, Title } from "../components/ui";
 import { ServiceCard } from "../components/Services";
 import { getService, services } from "../config/services";
+import { serviceSeo } from "../config/serviceSeo";
 import { site, waLink } from "../config/site";
 import NotFound from "./NotFound";
 
 export default function ServiceDetail() {
   const { slug } = useParams();
   const s = getService(slug);
-  usePageTitle(s?.title ?? "Service");
   const steps = useRef<HTMLOListElement>(null);
 
   // the orange line fills as you scroll through the process
@@ -94,6 +94,30 @@ export default function ServiceDetail() {
           </ol>
         </div>
       </section>
+
+      {/* questions people ask (also given to Google & AI search as FAQ data) */}
+      {serviceSeo[s.slug]?.faqs.length ? (
+        <section className="border-t border-line bg-black px-[5vw] py-20 md:py-28">
+          <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
+            <div>
+              <Kicker>{s.title} FAQ</Kicker>
+              <Title className="mt-3 text-[13vw] md:text-[5vw]" lines={["Good", <span className="text-flame">questions.</span>]} />
+              <p data-reveal className="mt-6 max-w-sm text-white/60">What Vadodara car owners ask us most about {s.title.toLowerCase()}.</p>
+            </div>
+            <div className="border-t border-line">
+              {serviceSeo[s.slug].faqs.map((f, i) => (
+                <details key={f.q} data-reveal open={i === 0} className="group border-b border-line">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-left [&::-webkit-details-marker]:hidden">
+                    <h3 className="font-display text-2xl uppercase transition-colors group-open:text-flame md:text-3xl">{f.q}</h3>
+                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-line text-lg transition-all duration-300 group-open:rotate-45 group-open:border-flame group-open:bg-flame group-open:text-black">+</span>
+                  </summary>
+                  <p className="max-w-xl pb-6 text-white/65">{f.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
 
       {/* CTA */}
       <section className="relative overflow-hidden px-[5vw] py-20 md:py-28">
