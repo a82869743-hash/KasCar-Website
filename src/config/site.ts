@@ -37,5 +37,6 @@ export const waLink = (text: string) =>
   `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
 
 export const mapsLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.mapsQuery || site.address)}`;
-export const googleReviewsLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("KASCAR Automotive Vadodara")}`;
+// the studio's own Google listing (opens straight on KASCAR AUTOMOTIVE)
+export const googleReviewsLink = "https://www.google.com/maps?cid=8152715277516637248";
 export const mapsEmbed = `https://maps.google.com/maps?q=${encodeURIComponent(site.mapsQuery)}&z=14&output=embed`;
