@@ -18,7 +18,7 @@ export const services: Service[] = [
     slug: "ceramic-coating",
     title: "Ceramic Coating",
     short: "A hard glass-like layer for deep gloss, water beading and easy cleaning.",
-    img: "/img/B4-macro.webp",
+    img: "/img/services/ceramic-coating.webp",
     intro:
       "Ceramic coating bonds a thin, hard layer of liquid glass to your paint. It deepens the gloss, makes water bead and roll off, and keeps dirt from sticking — so the car stays cleaner for longer and washes in minutes.",
     benefits: ["Deep, wet-look gloss", "Strong water beading", "Protection from UV and bird droppings", "Easier, faster washing"],
@@ -37,7 +37,7 @@ export const services: Service[] = [
     slug: "graphene-coating",
     title: "Graphene Coating",
     short: "Next-gen coating with better heat resistance and fewer water spots.",
-    img: "/img/C4-coat.webp",
+    img: "/img/services/graphene-coating.webp",
     intro:
       "Graphene coating is the next step up from ceramic. Graphene-reinforced chemistry spreads heat better and is more slick, which means fewer water spots and a coating that suits Indian sun and daily driving.",
     benefits: ["Slicker, more hydrophobic finish", "Fewer water spots", "Better heat resistance", "Rich gloss and depth"],
@@ -56,7 +56,7 @@ export const services: Service[] = [
     slug: "paint-protection-film",
     title: "Paint Protection Film",
     short: "Clear, self-healing film that shields paint from chips, scratches and stains.",
-    img: "/img/B5-ppf-hand.webp",
+    img: "/img/services/paint-protection-film.webp",
     intro:
       "Paint Protection Film (PPF) is a clear, flexible urethane film laid over your paint. It absorbs stone chips, light scratches and stains, and minor swirl marks heal with heat — your original paint stays factory fresh underneath.",
     benefits: ["Protection from stone chips & scratches", "Self-healing top layer", "Invisible, glossy finish", "Keeps original paint & resale value"],
@@ -75,7 +75,7 @@ export const services: Service[] = [
     slug: "colour-ppf",
     title: "Colour PPF",
     short: "A new colour for your car that also protects the paint — and peels off clean.",
-    img: "/img/B3-orange.webp",
+    img: "/img/services/colour-ppf.webp",
     intro:
       "Colour PPF gives your car a completely new look — gloss, satin or matte colours — with all the protection of paint protection film. Unlike paint, it's reversible: peel it off later and your original paint is untouched.",
     benefits: ["Change colour without repainting", "Full PPF protection", "Self-healing surface", "Fully reversible"],
@@ -94,7 +94,7 @@ export const services: Service[] = [
     slug: "heat-control-film",
     title: "Heat Control Film",
     short: "High-performance window film that keeps the cabin cooler and blocks UV.",
-    img: "/img/build/paint-black.webp",
+    img: "/img/services/heat-control-film.webp",
     intro:
       "Heat control film is applied to the inside of your windows to cut heat and harmful UV rays. The cabin stays cooler, the AC works less, and your interiors don't fade in the sun.",
     benefits: ["Cooler cabin", "UV protection for you and the interior", "Less glare", "Less load on the AC"],
@@ -111,7 +111,7 @@ export const services: Service[] = [
     slug: "sunroof-ppf",
     title: "Sunroof PPF",
     short: "Protective film for your sunroof glass against scratches and heat.",
-    img: "/img/B6-golden-hour.webp",
+    img: "/img/B5-ppf-hand.webp",
     intro:
       "The sunroof is one of the most exposed parts of the car. Sunroof PPF protects the glass from scratches, chips and bird droppings, and helps reduce heat coming in from the roof.",
     benefits: ["Scratch & chip protection", "Helps reduce heat", "Clear, invisible finish", "Easy to clean"],
@@ -146,7 +146,7 @@ export const services: Service[] = [
     slug: "exterior-interior-detailing",
     title: "Exterior & Interior Detailing",
     short: "Complete restoration inside and out — paint, cabin, every corner.",
-    img: "/img/S4-interior.webp",
+    img: "/img/services/exterior-interior-detailing.webp",
     intro:
       "A full detail brings your car back to its best. Outside, we decontaminate and polish the paint; inside, we deep clean seats, carpets and every surface. It's the reset your car deserves.",
     benefits: ["Restored gloss and colour", "Deep-cleaned cabin", "Stains and odours removed", "Trims and plastics revived"],
@@ -165,7 +165,7 @@ export const services: Service[] = [
     slug: "vinyl-wrap",
     title: "Vinyl Wrap",
     short: "Full or partial wraps, roof wraps and accents in any colour or finish.",
-    img: "/img/B3-purple.webp",
+    img: "/img/services/vinyl-wrap.webp",
     intro:
       "Vinyl wrapping changes the look of your car — full body, roof, bonnet, mirrors or accents — in gloss, matte, satin, carbon or chrome finishes. It's a budget-friendly way to customise, and it can be removed later.",
     benefits: ["Huge range of colours & finishes", "Full or partial wraps", "Protects paint underneath", "Removable"],
@@ -183,7 +183,7 @@ export const services: Service[] = [
     slug: "denting-painting",
     title: "Denting & Painting",
     short: "Dents, scratches and panel damage repaired and colour-matched.",
-    img: "/img/build/paint-nardo.webp",
+    img: "/img/C3-polish.webp",
     intro:
       "From small dents and scratches to panel damage, our denting and painting work brings the body back to shape and matches the paint so the repair blends in with the rest of the car.",
     benefits: ["Dents & dings removed", "Scratches repaired", "Accurate colour matching", "Smooth factory-like finish"],
@@ -201,7 +201,7 @@ export const services: Service[] = [
     slug: "accessories",
     title: "Accessories",
     short: "Quality add-ons for comfort, style and protection — fitted right.",
-    img: "/img/build/wheel-gold.webp",
+    img: "/img/services/accessories.webp",
     intro:
       "From seat covers and mats to lighting, infotainment and protection add-ons, we help you pick quality accessories for your car and fit them neatly.",
     benefits: ["Quality, car-specific products", "Neat professional fitting", "Advice on what suits your car", "Everything done in one place"],
@@ -217,7 +217,7 @@ export const services: Service[] = [
     slug: "customisation",
     title: "Customisation",
     short: "Make your car yours — styling, colour accents and one-off details.",
-    img: "/img/B3-satin-black.webp",
+    img: "/img/services/customisation.webp",
     intro:
       "Customisation is about making your car unmistakably yours — colour accents, blacked-out trims, interior touches and styling details, planned together and finished to a premium standard.",
     benefits: ["Unique look for your car", "Planned with you, start to finish", "Premium materials and finish", "Done in-house"],
@@ -234,7 +234,7 @@ export const services: Service[] = [
     slug: "modification",
     title: "Modification",
     short: "Styling and performance-look upgrades, planned and fitted properly.",
-    img: "/img/build/bonnet-carbon.webp",
+    img: "/img/build/paint-black.webp",
     intro:
       "Planning to modify your car? From body styling and lighting to wheels and exterior upgrades, we plan the build with you and fit everything neatly so it looks factory-finished.",
     benefits: ["Clean, professional fitment", "Planned as one complete look", "Quality parts", "Detailing after the build"],
