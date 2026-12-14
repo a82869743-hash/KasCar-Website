@@ -80,8 +80,8 @@ export const serviceSeo: Record<string, ServiceSeo> = {
     ],
   },
   "exterior-interior-detailing": {
-    title: "Interior & Exterior Car Detailing in Vadodara",
-    description: "Full car detailing in Vadodara: decontamination, machine polishing, interior deep cleaning, stain and odour removal. Inside and out at KasCar, Gotri – Vasna Road.",
+    title: "Car Detailing, Polishing & Interior Cleaning in Vadodara",
+    description: "Full car detailing in Vadodara: machine polishing, interior cleaning, seat and carpet shampoo, stain and odour removal, inside and out at KasCar, Gotri – Vasna Road.",
     faqs: [
       { q: "What does full car detailing include?", a: "Inspection, foam wash and decontamination, machine polishing to remove swirls and dullness, interior vacuum and dusting, deep cleaning of seats, carpets and roof liner, leather care, trim dressing and a paint sealant." },
       { q: "How much does car detailing cost in Vadodara?", a: QUOTE },
