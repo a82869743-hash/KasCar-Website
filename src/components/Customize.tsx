@@ -288,17 +288,36 @@ export default function Customize({ page = false }: { page?: boolean }) {
           <div className="pointer-events-none absolute inset-y-0 left-0 hidden w-[46%] bg-gradient-to-r from-black via-black/60 to-transparent lg:block" />
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/5 bg-gradient-to-t from-black to-transparent" />
 
-          {/* intro */}
-          <div className={`absolute inset-0 z-20 flex flex-col items-center justify-center text-center transition-opacity duration-700 ${step < 0 ? "opacity-100" : "pointer-events-none opacity-0"}`}>
-            <div className="pointer-events-none absolute inset-0 bg-black/55" />
-            <p className="relative font-mono text-[10px] uppercase tracking-[0.4em] text-flame">KasCar customisation studio</p>
-            <h2 className="relative mt-3 font-display text-[14vw] uppercase leading-[0.85] tracking-tight lg:text-[8vw]">
-              Build your <span className="text-flame">look.</span>
-            </h2>
-            <p className="relative mt-4 max-w-md px-6 text-sm text-white/70 md:text-base">Paint, carbon, wheels, calipers, wing, accents. See it on the car, then send it to us.</p>
-            <button onClick={() => setStep(0)} className={`relative mt-7 bg-flame text-black hover:bg-white ${btn}`}>
-              Start building →
-            </button>
+          {/* intro: centred on phones, a left column beside the car on desktop */}
+          <div className={`absolute inset-0 z-20 flex flex-col items-center justify-end px-6 pb-8 text-center transition-opacity duration-700 lg:items-start lg:justify-center lg:pb-0 lg:px-[5vw] lg:pt-[72px] lg:text-left ${step < 0 ? "opacity-100" : "pointer-events-none opacity-0"}`}>
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent lg:bg-transparent lg:bg-gradient-to-r lg:from-black lg:via-black/60 lg:to-transparent lg:[background-size:60%_100%] lg:bg-no-repeat" />
+            <div className="relative lg:w-[min(480px,36vw)]">
+              <p className="font-mono text-[10px] uppercase tracking-[0.4em] text-flame">KasCar customisation studio</p>
+              <h2 className="mt-3 font-display text-[14vw] uppercase leading-[0.85] tracking-tight lg:text-[min(5.2vw,10.5vh)]">
+                Build your <br className="hidden lg:block" />
+                <span className="text-flame">look.</span>
+              </h2>
+              <p className="mx-auto mt-4 max-w-md text-sm text-white/70 md:text-base lg:mx-0 lg:mt-[2vh]">Paint, carbon, wheels, calipers, wing, accents. See it on the car, then send it to us.</p>
+              <div className="mt-[3vh] hidden grid-cols-2 gap-1.5 lg:grid">
+                {STEPS.map((st, i) => (
+                  <button key={st.id} onClick={() => setStep(i)} className={`group flex items-center justify-between rounded-lg border border-white/10 bg-black/40 px-3.5 py-[min(1.2vh,10px)] text-left backdrop-blur transition-colors hover:border-flame/60 ${i === STEPS.length - 1 ? "col-span-2" : ""}`}>
+                    <span>
+                      <span className="block font-mono text-[9px] tracking-[0.2em] text-white/35">{String(i + 1).padStart(2, "0")}</span>
+                      <span className="block text-sm font-semibold leading-tight">{st.title}</span>
+                    </span>
+                    <span className="font-mono text-[9px] uppercase tracking-[0.15em] text-white/45 transition-colors group-hover:text-flame">
+                      {st.key ? `${LISTS[st.key].length} options` : `${ADDONS.length} add-ons`}
+                    </span>
+                  </button>
+                ))}
+              </div>
+              <div className="mt-7 flex flex-wrap items-center justify-center gap-4 lg:mt-[3vh] lg:justify-start">
+                <button onClick={() => setStep(0)} className={`bg-flame text-black hover:bg-white ${btn}`}>
+                  Start building →
+                </button>
+                <span className="hidden font-mono text-[10px] uppercase tracking-[0.25em] text-white/40 lg:inline">About a minute · Free</span>
+              </div>
+            </div>
           </div>
         </div>
 

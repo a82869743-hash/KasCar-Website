@@ -65,19 +65,19 @@ function ColourPicker() {
       <div className="pointer-events-none absolute inset-y-0 left-0 hidden w-[45%] bg-gradient-to-r from-black via-black/80 to-transparent lg:block" />
 
       {/* title + colour cards */}
-      <div className="absolute inset-x-0 bottom-0 z-10 px-[5vw] pb-[96px] md:pb-[5vh] lg:inset-y-0 lg:right-auto lg:flex lg:w-[400px] lg:flex-col lg:justify-center lg:pb-0 lg:pl-[5vw] lg:pr-0 lg:box-content">
+      <div className="absolute inset-x-0 bottom-0 z-10 px-[5vw] pb-[96px] md:pb-[5vh] lg:inset-y-0 lg:right-auto lg:flex lg:w-[460px] lg:flex-col lg:justify-center lg:pb-[4vh] lg:pl-[5vw] lg:pr-0 lg:pt-[88px] lg:box-content">
         <p className="font-mono text-[10px] uppercase tracking-[0.35em] text-flame">Colour PPF · Studio</p>
-        <h3 className="mt-2 font-display text-[14vw] uppercase leading-[0.85] lg:text-[5vw]">
+        <h3 className="mt-2 font-display text-[14vw] uppercase leading-[0.85] lg:text-[min(4.6vw,9vh)]">
           Pick your <span className="text-flame">wrap.</span>
         </h3>
-        <div className="-mx-[5vw] mt-5 flex snap-x gap-2 overflow-x-auto px-[5vw] pb-1 [scrollbar-width:none] lg:mx-0 lg:grid lg:max-h-[52vh] lg:grid-cols-1 lg:gap-1.5 lg:overflow-y-auto lg:px-0">
+        <div className="-mx-[5vw] mt-5 flex snap-x gap-2 overflow-x-auto px-[5vw] pb-1 [scrollbar-width:none] lg:mx-0 lg:grid lg:grid-cols-2 lg:gap-1.5 lg:overflow-visible lg:px-0">
           {COLOURS.map((col, i) => (
             <button
               key={col.id}
               onClick={() => pick(i)}
               aria-label={`Wrap colour: ${col.name}`}
               aria-pressed={i === active}
-              className={`flex shrink-0 snap-start items-center gap-3 rounded-xl border px-3.5 py-2.5 text-left transition-all duration-300 lg:py-2 ${
+              className={`flex shrink-0 snap-start items-center gap-3 rounded-xl border px-3.5 py-2.5 text-left transition-all duration-300 lg:min-w-0 lg:py-[min(1.1vh,10px)] ${
                 i === active ? "border-white bg-white text-black" : "border-white/10 bg-black/40 text-white backdrop-blur hover:border-white/35"
               }`}
             >
@@ -89,7 +89,7 @@ function ColourPicker() {
             </button>
           ))}
         </div>
-        <div className="mt-5 flex flex-wrap items-center gap-4">
+        <div className="mt-5 flex flex-wrap items-center gap-4 lg:mt-[2.5vh]">
           <Button href={waLink(`Hi KasCar! I'd like a quote for ${c.name} colour PPF on my car.`)}>Book {c.name}</Button>
           <Link to="/customize" className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/60 transition-colors hover:text-flame">
             Build the full car →

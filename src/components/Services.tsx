@@ -10,15 +10,15 @@ const spot = (e: MouseEvent<HTMLElement>) => {
 };
 
 /** Service cards — each opens its own page with the full process. */
-export function ServiceCard({ s, i }: { s: (typeof services)[number]; i: number }) {
+export function ServiceCard({ s, i, className = "", big = false }: { s: (typeof services)[number]; i: number; className?: string; big?: boolean }) {
   return (
     <Link
       to={`/services/${s.slug}`}
       data-reveal
       onMouseMove={spot}
-      className="group relative flex flex-col overflow-hidden rounded-3xl border border-line bg-coal transition-colors duration-500 hover:border-flame/60"
+      className={`group relative flex flex-col overflow-hidden rounded-3xl border border-line bg-coal transition-colors duration-500 hover:border-flame/60 ${className}`}
     >
-      <div className="relative aspect-[4/3] overflow-hidden">
+      <div className={`relative overflow-hidden ${big ? "aspect-[4/3] lg:aspect-[16/9]" : "aspect-[4/3]"}`}>
         <img src={s.img} alt={s.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-110" />
         <div className="absolute inset-0 bg-gradient-to-t from-coal via-coal/20 to-transparent" />
         <span className="absolute left-6 top-6 rounded-full bg-black/60 px-3 py-1 font-mono text-xs text-flame backdrop-blur">{String(i + 1).padStart(2, "0")}</span>
@@ -53,9 +53,10 @@ export default function Services() {
           {services.length} services under one roof. Tap any service to see exactly how we do it, step by step.
         </p>
       </div>
-      <div className="mt-16 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {services.slice(0, 6).map((s, i) => (
-          <ServiceCard key={s.slug} s={s} i={i} />
+      {/* five on the home page: two wide on top, three below */}
+      <div className="mt-16 grid gap-4 md:grid-cols-2 lg:grid-cols-6">
+        {services.slice(0, 5).map((s, i) => (
+          <ServiceCard key={s.slug} s={s} i={i} big={i < 2} className={i < 2 ? `lg:col-span-3 ${i === 0 ? "md:col-span-2" : ""}` : "lg:col-span-2"} />
         ))}
       </div>
       <div data-reveal className="mt-12 flex justify-center">
