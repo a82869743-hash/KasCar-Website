@@ -46,7 +46,7 @@ export default function Gallery() {
       <PageHero
         kicker="Gallery"
         title={["Inside", <span className="text-flame">KasCar.</span>]}
-        sub="Our studio on Gotri – Vasna Road, Vadodara — dedicated bays, a sealed PPF room, a separate washing bay and studio lighting that shows every detail."
+        sub="Our studio on Gotri – Vasna Road, Vadodara — dedicated bays, three dedicated PPF spaces, a separate washing bay and studio lighting that shows every detail."
         img="/img/gallery/g05.webp"
       />
       <section className="bg-black px-[5vw] py-16 md:py-24">

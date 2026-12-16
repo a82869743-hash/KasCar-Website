@@ -49,6 +49,7 @@ function business() {
     name: site.legalName,
     alternateName: [BRAND, "KASCAR", "KasCar Automotive", "KasCar Vadodara"],
     slogan: site.tagline,
+    founder: { "@type": "Person", name: "Kaushik" },
     description:
       "Premium car and bike detailing studio in Vadodara offering ceramic coating, graphene coating, paint protection film (PPF), colour PPF, heat control film, sunroof PPF, premium car wash, interior and exterior detailing, vinyl wraps, denting & painting, accessories, customisation and modification. Bike PPF, colour PPF and coatings too.",
     url: url("/"),
@@ -146,14 +147,14 @@ const SIMPLE: Record<string, Simple> = {
   },
   "/gallery": {
     title: "Gallery: Our Detailing Studio & Work in Vadodara",
-    description: "Inside KasCar's car detailing studio on Gotri – Vasna Road, Vadodara: dedicated bays, a sealed PPF room, a separate washing bay and studio lighting.",
+    description: "Inside KasCar's car detailing studio on Gotri – Vasna Road, Vadodara: dedicated bays, three PPF installation spaces, a separate washing bay and studio lighting.",
     image: "/img/gallery/g05.webp",
     label: "Gallery",
     type: "CollectionPage",
   },
   "/about": {
     title: "About KasCar: Premium Car Care Studio in Vadodara",
-    description: "KASCAR Automotive is a premium car detailing studio on Gotri – Vasna Road, Vadodara, for ceramic coating, PPF, colour PPF, wraps and complete car care.",
+    description: "KASCAR (Kaushik's Car): 4+ years, 5,000+ vehicles served, a 5,000 sq. ft. studio with 3 PPF spaces on Gotri – Vasna Road, Vadodara. Detailing, PPF, coatings and more.",
     image: "/img/B6-golden-hour.webp",
     label: "About",
     type: "AboutPage",
@@ -325,6 +326,9 @@ export function llmsTxt(): string {
   L.push(`- Phone / WhatsApp: ${site.phone}`);
   L.push(`- Email: ${site.email}`);
   L.push(`- Hours: ${site.hours.map((h) => `${h.days} ${h.time}`).join("; ")}`);
+  L.push("- Founded by Kaushik; the name KASCAR means \"Kaushik's Car\"");
+  L.push("- 4+ years in automotive detailing and paint protection; 5,000+ vehicles served");
+  L.push("- 5,000 sq. ft. facility with 3 dedicated PPF installation spaces");
   L.push("- Pick & drop available");
   L.push(`- Google listing: ${googleReviewsLink}`);
   L.push(`- Areas: customers come from across Vadodara, including ${areasServed.join(", ")}`);
