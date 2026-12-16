@@ -5,8 +5,8 @@ import { Kicker, Title } from "./ui";
 // The four specialities on the KasCar signboard.
 const ITEMS = [
   { title: "Paint Protection Film", tag: "PPF", slug: "paint-protection-film", img: "/img/B5-ppf-hand.webp", text: "Clear, self-healing film that keeps your factory paint safe from chips and scratches." },
-  { title: "Graphene Coating", tag: "Graphene", slug: "graphene-coating", img: "/img/C4-coat.webp", text: "Next-gen coating with slicker beading, fewer water spots and better heat resistance." },
-  { title: "Ceramic Coating", tag: "Ceramic", slug: "ceramic-coating", img: "/img/B4-macro.webp", text: "A hard glass layer for deep gloss and easy washing that lasts." },
+  { title: "Graphene & Ceramic", tag: "Coatings", slug: "graphene-coating", img: "/img/C4-coat.webp", text: "Glass-hard coatings for deep gloss, water beading and easy washing — graphene for fewer water spots and better heat resistance." },
+  { title: "Heat Control Film", tag: "Heat film", slug: "heat-control-film", img: "/img/services/heat-control-film.webp", text: "Window film that keeps the cabin cooler, blocks UV and cuts glare." },
   { title: "Exterior & Interior Restoration", tag: "Restoration", slug: "exterior-interior-detailing", img: "/img/S4-interior.webp", text: "Paint correction outside, deep cleaning inside — your car, brought back to its best." },
 ];
 

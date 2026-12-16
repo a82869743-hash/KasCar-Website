@@ -56,11 +56,11 @@ export default function Hero({ ready = true }: { ready?: boolean }) {
         <h1 data-lines className="font-display uppercase leading-[1] tracking-tight">
           <span className="line-mask">
             <span className="text-[8.5vw] text-white md:text-[3.6vw]">
-              Detailing <span className="text-flame">·</span> Ceramic <span className="text-flame">·</span> Colour PPF
+              Detailing <span className="text-flame">·</span> Customisation<span className="hidden sm:inline"> <span className="text-flame">·</span> </span><br className="sm:hidden" />Colour PPF
             </span>
           </span>
         </h1>
-        <p data-reveal className="mx-auto mt-3 max-w-md text-white/70">Detailing, ceramic coating & colour PPF — done properly.</p>
+        <p data-reveal className="mx-auto mt-3 max-w-md text-white/70">PPF, coatings and custom work for cars & bikes, done properly in Vadodara.</p>
         <div data-reveal className="mt-7 flex flex-wrap justify-center gap-3">
           <Button href={waLink("Hi KasCar! I'd like to book a detail.")}>Book your detail</Button>
           <Button link="/services" variant="ghost">Services</Button>

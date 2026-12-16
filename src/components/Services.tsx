@@ -1,7 +1,17 @@
 import type { MouseEvent } from "react";
 import { Link } from "react-router-dom";
 import { Button, Kicker, Title } from "./ui";
-import { services } from "../config/services";
+import { getService, services, type Service } from "../config/services";
+
+// Home page picks, in KasCar's order (each opens its service page).
+const HOME: { slug: string; title?: string; short?: string }[] = [
+  { slug: "paint-protection-film" },
+  { slug: "ceramic-coating", title: "Ceramic & Graphene Coating", short: "Glass-hard coatings for deep gloss, water beading and easy washing. Graphene adds fewer water spots and better heat resistance." },
+  { slug: "heat-control-film" },
+  { slug: "customisation", title: "Modification & Customisation", short: "Styling, accents and performance-look upgrades, planned with you and fitted in-house." },
+  { slug: "colour-ppf" },
+];
+const homeCards: Service[] = HOME.map((h) => ({ ...getService(h.slug)!, ...(h.title ? { title: h.title } : {}), ...(h.short ? { short: h.short } : {}) }));
 
 const spot = (e: MouseEvent<HTMLElement>) => {
   const r = e.currentTarget.getBoundingClientRect();
@@ -55,7 +65,7 @@ export default function Services() {
       </div>
       {/* five on the home page: two wide on top, three below */}
       <div className="mt-16 grid gap-4 md:grid-cols-2 lg:grid-cols-6">
-        {services.slice(0, 5).map((s, i) => (
+        {homeCards.map((s, i) => (
           <ServiceCard key={s.slug} s={s} i={i} big={i < 2} className={i < 2 ? `lg:col-span-3 ${i === 0 ? "md:col-span-2" : ""}` : "lg:col-span-2"} />
         ))}
       </div>

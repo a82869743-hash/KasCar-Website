@@ -1,41 +1,41 @@
 import { useState, type FormEvent } from "react";
 import ScrollSequence from "./ScrollSequence";
 import { Button } from "./ui";
-import { site, timeSlots, waLink } from "../config/site";
+import { site, timeSlots } from "../config/site";
+import { PHONE_HINT, PHONE_PATTERN, sendBooking } from "../lib/booking";
 import { services } from "../config/services";
 
 const SERVICES = [...services.map((s) => s.title), "Not sure — need advice"];
 
 export function BookingForm({ preset }: { preset?: string }) {
-  const [sent, setSent] = useState(false);
+  const [sent, setSent] = useState<string | null>(null);
   const submit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const d = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>;
-    const msg = [
-      "Hi KasCar! I'd like to book a detail.",
-      "",
-      `Name: ${d.name}`,
-      `Phone: ${d.phone}`,
-      `Car: ${d.car || "-"}`,
-      `Service: ${d.service}`,
-      `Pick & drop: ${d.pickup ? "Yes please" : "No"}`,
-      `Preferred date: ${d.date || "Flexible"}`,
-      `Time: ${d.slot}`,
-      d.note ? `Note: ${d.note}` : "",
-    ].join("\n");
-    window.open(waLink(msg), "_blank");
-    setSent(true);
+    const date = d.date ? new Date(d.date + "T00:00:00").toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short", year: "numeric" }) : "Flexible";
+    setSent(
+      sendBooking("New booking request", [
+        ["Name", d.name],
+        ["Phone", d.phone],
+        ["Car", d.car],
+        ["Service", d.service],
+        ["Preferred date", date],
+        ["Time", d.slot],
+        ["Pick & drop", d.pickup ? "Yes please" : "No"],
+        ["Note", d.note],
+      ]),
+    );
   };
   const field = "w-full rounded-xl border border-line bg-black/60 px-4 py-3.5 text-white placeholder:text-white/30 outline-none transition focus:border-flame";
   return (
     <form onSubmit={submit} data-reveal className="grid gap-4 rounded-3xl border border-line bg-coal/95 p-7 md:p-9">
       <div className="grid gap-4 sm:grid-cols-2">
         <input name="name" required placeholder="Your name" className={field} autoComplete="name" />
-        <input name="phone" required type="tel" placeholder="Phone number" className={field} autoComplete="tel" />
+        <input name="phone" required type="tel" inputMode="tel" pattern={PHONE_PATTERN} title={PHONE_HINT} placeholder="Mobile number" className={field} autoComplete="tel" />
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <input name="car" placeholder="Car (e.g. Hyundai Creta)" className={field} />
-        <input name="date" type="date" className={`${field} [color-scheme:dark]`} />
+        <input name="date" type="date" min={new Date().toISOString().slice(0, 10)} aria-label="Preferred date" className={`${field} [color-scheme:dark]`} />
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <select name="service" aria-label="Service" className={field} defaultValue={preset ?? SERVICES[0]}>
@@ -55,7 +55,11 @@ export function BookingForm({ preset }: { preset?: string }) {
       <textarea name="note" rows={3} placeholder="Anything we should know?" className={field} />
       <Button type="submit" className="justify-center">Send on WhatsApp</Button>
       <p className="text-center font-mono text-[10px] uppercase tracking-widest text-mute">
-        {sent ? "WhatsApp opened — hit send and we'll confirm your slot." : "Opens WhatsApp with your details filled in"}
+        {sent ? (
+          <>WhatsApp opened. Tap send and we'll confirm your slot. Didn't open? <a href={sent} target="_blank" rel="noreferrer" className="text-flame underline">Tap here</a></>
+        ) : (
+          `Goes straight to KasCar on WhatsApp · ${site.phone}`
+        )}
       </p>
     </form>
   );
@@ -63,12 +67,12 @@ export function BookingForm({ preset }: { preset?: string }) {
 
 const VEHICLES = ["Hatchback", "Sedan", "SUV", "Luxury"];
 const PACKAGES = [
-  { title: "Ceramic Coating", sub: "Glass-like gloss, years" },
-  { title: "Graphene Coating", sub: "Next-gen, fewer water spots" },
   { title: "Paint Protection Film", sub: "Clear, self-healing" },
+  { title: "Ceramic Coating", sub: "Glass-like gloss" },
+  { title: "Graphene Coating", sub: "Next-gen, fewer water spots" },
+  { title: "Heat Control Film", sub: "Cooler cabin, UV block" },
   { title: "Colour PPF", sub: "New colour + protection" },
-  { title: "Exterior & Interior Detailing", sub: "Full reset, inside & out" },
-  { title: "Premium Car Wash", sub: "Same-day shine" },
+  { title: "Customisation", sub: "Make it yours" },
 ];
 const MORE = services.map((s) => s.title).filter((t) => !PACKAGES.some((p) => p.title === t));
 
@@ -90,25 +94,24 @@ function BookingStudio() {
   const [day, setDay] = useState(1);
   const [slot, setSlot] = useState(0);
   const [pickup, setPickup] = useState(false);
-  const [sent, setSent] = useState(false);
+  const [sent, setSent] = useState<string | null>(null);
   const DAYS = days();
 
   const submit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const d = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>;
-    const msg = [
-      "Hi KasCar! I'd like to book.",
-      "",
-      `Name: ${d.name}`,
-      `Phone: ${d.phone}`,
-      `Car: ${VEHICLES[veh]}${d.car ? ` · ${d.car}` : ""}`,
-      `Service: ${pkg}`,
-      `Day: ${DAYS[day].full}`,
-      `Time: ${timeSlots[slot]}`,
-      `Pick & drop: ${pickup ? "Yes please" : "No"}`,
-    ].join("\n");
-    window.open(waLink(msg), "_blank");
-    setSent(true);
+    setSent(
+      sendBooking("New booking request", [
+        ["Name", d.name],
+        ["Phone", d.phone],
+        ["Vehicle", `${VEHICLES[veh]}${d.car ? ` · ${d.car}` : ""}`],
+        ["Service", pkg],
+        ["Day", DAYS[day].full],
+        ["Time", timeSlots[slot]],
+        ["Pick & drop", pickup ? "Yes please" : "No"],
+        ["Note", d.note],
+      ]),
+    );
   };
 
   const label = "font-mono text-[10px] uppercase tracking-[0.3em] text-white/45";
@@ -177,9 +180,10 @@ function BookingStudio() {
           <p className={`${label} mt-6`}>04 · You</p>
           <div className="mt-2.5 grid gap-1.5 sm:grid-cols-2">
             <input name="name" required placeholder="Your name" className={field} autoComplete="name" />
-            <input name="phone" required type="tel" placeholder="Phone number" className={field} autoComplete="tel" />
+            <input name="phone" required type="tel" inputMode="tel" pattern={PHONE_PATTERN} title={PHONE_HINT} placeholder="Mobile number" className={field} autoComplete="tel" />
           </div>
           <input name="car" placeholder="Model (optional, e.g. Hyundai Creta)" className={`${field} mt-1.5`} />
+          <input name="note" placeholder="Anything we should know? (optional)" className={`${field} mt-1.5`} />
           <label className="mt-3 flex cursor-pointer items-center gap-3 text-sm text-white/70">
             <span className={`relative h-5 w-9 rounded-full transition-colors ${pickup ? "bg-flame" : "bg-white/15"}`}>
               <span className={`absolute top-0.5 h-4 w-4 rounded-full bg-white transition-all ${pickup ? "left-[18px]" : "left-0.5"}`} />
@@ -202,7 +206,11 @@ function BookingStudio() {
               Book on WhatsApp →
             </button>
             <p className="mt-3 text-center font-mono text-[10px] uppercase tracking-widest text-mute">
-              {sent ? "WhatsApp opened. Hit send and we'll confirm your slot." : `Quote on WhatsApp · or call ${site.phone}`}
+              {sent ? (
+                <>WhatsApp opened. Tap send and we'll confirm your slot. Didn't open? <a href={sent} target="_blank" rel="noreferrer" className="text-flame underline">Tap here</a></>
+              ) : (
+                `Goes straight to KasCar on WhatsApp · or call ${site.phone}`
+              )}
             </p>
           </div>
         </form>
