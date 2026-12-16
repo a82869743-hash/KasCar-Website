@@ -3,7 +3,7 @@ import { gsap } from "../lib/smooth";
 
 // value, suffix, label
 const FACTS: [number, string, string][] = [
-  [9, "H", "Hardness"],
+  [10, "H", "Hardness"],
   [5, " yr", "Protection plan"],
   [110, "°+", "Water contact angle"],
 ];
